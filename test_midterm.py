@@ -9,12 +9,13 @@ assert 'AP STATS MIDTERM' in startup.getvalue() and '1A Data & graphs' in startu
 import MIDTERM as m
 routes=[]
 inputs=solver_inputs()
-def visit(path,expected):
+def visit(path,expected,result=False):
  buf=io.StringIO()
  with patch('builtins.input',side_effect=path),contextlib.redirect_stdout(buf):
   m.start()
  out=buf.getvalue()
  assert expected in out and not any(x in out for x in ['Check inputs','Missing module','Restart and open']),out[-400:]
+ if result:assert '> Done' in out or '> Next' in out,out[-400:]
  routes.append(path)
 for g in range(8):
  for i,(title,body) in enumerate(m.cards(g)):
@@ -22,7 +23,7 @@ for g in range(8):
  if g<5:
   assert len(m.solvers(g))==len(m.codes[g].split())
   for i,(title,tip,code) in enumerate(m.solvers(g)):
-   visit(select(g)+select(0)+select(i)+inputs[code],APUI.notation(title)[:18])
+   visit(select(g)+select(0)+select(i)+inputs[code],APUI.notation(title)[:18],True)
 visit(select(8)+['a','a'],'25 MCQs')
 visit(select(9)+['a','a'],'Math notation')
 visit(select(10),'Quit')

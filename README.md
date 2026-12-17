@@ -59,7 +59,7 @@ Both `APSTATS` and `MIDTERM` open straight to their main menu. Screens use up to
 **Entering numbers and lists:**
 
 - Type digits, `.`, and `(-)` for negative values, then press **Enter** or **Right**. Use decimals for rates and levels (`.95` for 95%, `.05` for 5%).
-- **DEL** erases one character (or clears a selected list name). **CLEAR** empties the field. **Left** goes back to edit your previous input, or exits the solver from step 1. If a cross-field check fails (such as `x > n` or a negative SD), your earlier inputs stay intact so you can fix the entry without starting over.
+- **DEL** erases one character (or clears a selected list name). **CLEAR** empties the field. **Left** goes back to edit your previous input, or exits the solver from step 1. If a cross-field check fails (such as `x > n` or reversed bounds), your earlier inputs stay intact so you can fix the entry without starting over.
 - **2nd** opens help for that prompt; **Left** closes help without wiping your entry.
 - For list prompts, type comma-separated values or press **Down** to pick `L1`–`L6`.
 - **Desktop terminal:** enter values directly, type `?` for help, or press Enter on a blank line to go back.

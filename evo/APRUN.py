@@ -131,7 +131,7 @@ equations={
 "P8":"P(X>=1)=1-(1-p)^n","P9":"nCk=n!/(k!*(n-k)!)",
 "P10":"z=(x-mu)/sigma","P11":"x=mu+z*sigma","P12":"P(a<=X<=b)=sum(p_i)",
 "S0":"SD=sqrt(p*(1-p)/n)","S1":"gap=p1-p2",
-"S2":"SD=sigma/sqrt(n)","S3":"gap=mu1-mu2",
+"S2":"SD(xbar)=sigma/sqrt(n)","S3":"gap=mu1-mu2",
 "I0":"CI=phat +/- z*SE","I1":"z=(phat-p0)/SE",
 "I2":"CI=phat1-phat2 +/- z*SE","I3":"z=(phat1-phat2)/SE",
 "I4":"CI=xbar +/- t*SE","I5":"t=(xbar-mu0)/SE",

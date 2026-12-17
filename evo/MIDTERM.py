@@ -115,7 +115,7 @@ def start():
       equations["M0"]="SD = sqrt(SDx^2+SDy^2)"
       try:show(labels[j],solve(combine,"M0",labels[j]))
       except Cancel:pass
-      except (ValueError,OverflowError) as e:show("Check inputs",str(e))
+      except (ValueError,ZeroDivisionError,OverflowError) as e:show("Check inputs",str(e))
      else:browse(names[g],cards(g) if j else solvers(g))
   except ImportError as e:show("Missing module",str(e)+" Transfer the AP Stats files.")
   except MemoryError:show("Memory","Restart and open this section first.")

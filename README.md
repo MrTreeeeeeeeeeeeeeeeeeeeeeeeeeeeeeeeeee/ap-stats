@@ -7,6 +7,28 @@ Python study and solver tools for the TI-84 Evo, built around the revised 5-unit
 
 > **Exam policy note:** Do not assume stored Python programs are allowed on the AP Exam or classroom tests. College Board and your teacher set the calculator and exam-mode rules, so check before test day.
 
+## Showcase
+
+Captured directly on the [official TI-84 Evo online calculator](https://ti84evo.ti.com/84evo/) running the full 19-file Python package.
+
+| Full-Course Menu (`APSTATS`) | Midterm Edition (`MIDTERM`) |
+| :---: | :---: |
+| ![APSTATS main menu on TI-84 Evo](screens/evo-home.png)<br>Five revised Fall 2026 units with native Greek (`χ^2`), blue highlight bar, and `2nd` context help. | ![MIDTERM main menu on TI-84 Evo](screens/evo-midterm.png)<br>Focused semester review with 33 calculators and 135 cards across the five midterm sections. |
+
+| Step-by-Step Inference (`1 prop z test`) | Native Greek Notation (`μ`, `σ`, `α`, `χ²`) |
+| :---: | :---: |
+| ![One-proportion z-test output on TI-84 Evo](screens/evo-z-test.png)<br>Paged solver results (`4/6`) showing `SE`, substituted `z` formula, tail direction, and `p-value`. | ![Native Greek notation prompt on TI-84 Evo](screens/evo-greek.png)<br>Uses native Greek symbols automatically with an in-app toggle to plain words whenever needed. |
+
+| Fall 2026 Course Topic Index | On-Calculator ASCII Plots |
+| :---: | :---: |
+| ![By course topic menu on TI-84 Evo](screens/evo-topics.png)<br>Browse all 55 CED topics (`3.1`–`3.5` shown) with paired study cards and calculators. | ![ASCII scatterplot on TI-84 Evo](screens/evo-plot.png)<br>Quick scatterplots, residual plots, histograms, dot plots, boxplots, and stem-and-leaf plots. |
+
+| FRQ Sentence Templates | Built-In Self-Check |
+| :---: | :---: |
+| ![FRQ sentence template on TI-84 Evo](screens/evo-frq.png)<br>48 fill-in-the-blank AP Statistics response templates ready to plug into exam context. | ![Calculator self-check on TI-84 Evo](screens/evo-self-check.png)<br>Verifies the topic index, solvers, math/random modules, and TI key/list APIs on-device. |
+
+More Evo captures: [z-score calculation](screens/evo-z-score.png), [combining independent RV means](screens/evo-means.png), and [combined RV variance](screens/evo-variance.png).
+
 ## What Is in the ZIP
 
 Extract the archive into a regular folder before transferring or running anything:
@@ -14,7 +36,7 @@ Extract the archive into a regular folder before transferring or running anythin
 - `evo/` — 19 Python files (`APSTATS.py`, `MIDTERM.py`, and 17 shared modules)
 - `Try-APStats.cmd` — Windows shortcut to launch `APSTATS` on your computer (needs Python 3)
 - `Coverage.md` — full 55-topic index for `APSTATS`
-- `screens/` — desktop preview images of the calculator layout
+- `screens/` — TI-84 Evo simulator screenshots and desktop preview images
 - `README.md` — this guide
 
 ## Install on a TI-84 Evo
@@ -152,11 +174,9 @@ The solver checks expected counts for you, but you still need to define `p` in c
 
 The ASCII plots use a small text grid, so close points and boxplot markers can overlap. Double-check them against the numeric summary. For chi-square inference, Topic 3.14 calls for expected counts strictly greater than 5; the solver flags an expected count of exactly 5 for review.
 
-## Screen Captures
+## Desktop Layout Previews
 
-The [official TI-84 Evo simulator](https://ti84evo.ti.com/84evo/) ran both launchers. These screenshots show the [midterm menu](screens/evo-midterm.png), [Greek notation](screens/evo-greek.png), [z-score](screens/evo-z-score.png), [combined means](screens/evo-means.png), [variance](screens/evo-variance.png), [one-proportion test](screens/evo-z-test.png) and [self-check](screens/evo-self-check.png).
-
-The previews below come from desktop output styled to match the calculator layout. Font metrics and spacing may differ slightly on the Evo.
+The compact previews below come from desktop output styled to match the calculator layout (font metrics and spacing differ slightly from the Evo captures in [Showcase](#showcase)):
 
 ![Main menu](screens/home.png) ![Topic index](screens/topics.png)
 ![Work](screens/work.png) ![Scatterplot](screens/plot.png)

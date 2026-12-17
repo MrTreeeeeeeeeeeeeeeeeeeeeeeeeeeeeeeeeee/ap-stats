@@ -1,136 +1,188 @@
 # AP Stats for TI-84 Evo
 
-A Python study and calculation companion aligned with the revised 5-unit AP Statistics course (effective Fall 2026). It provides step-by-step solvers, concept and condition cards, fill-in-the-blank FRQ templates, and formula references formatted for the calculator's narrow Python console.
+Python study and solver tools for the TI-84 Evo, built around the revised 5-unit AP Statistics course (effective Fall 2026). The package has two launchers:
 
-> **Exam policy note:** Do not assume user Python programs are permitted on the AP Exam or classroom tests. Calculator rules and exam-mode restrictions are set by College Board and your teacher. Check current policies before test day.
+- `APSTATS` — the full five-unit course (56 distinct calculators, 178 cards, and 55 course topics).
+- `MIDTERM` — a trimmed semester review built on the same modules (33 calculators and 135 cards across the five midterm sections, with formal inference left out).
+
+> **Exam policy note:** Do not assume stored Python programs are allowed on the AP Exam or classroom tests. College Board and your teacher set the calculator and exam-mode rules, so check before test day.
 
 ## What Is in the ZIP
 
-Unzip the archive to a regular folder before transferring or running files:
+Extract the archive into a regular folder before transferring or running anything:
 
-- `evo/` — 18 `.py` program modules (`APSTATS.py` is the entry point)
-- `Try-APStats.cmd` — Windows launcher to test the app on your computer (requires Python 3)
+- `evo/` — 19 Python files (`APSTATS.py`, `MIDTERM.py`, and 17 shared modules)
+- `Try-APStats.cmd` — Windows shortcut to launch `APSTATS` on your computer (needs Python 3)
+- `Coverage.md` — full 55-topic index for `APSTATS`
+- `screens/` — desktop preview images of the calculator layout
 - `README.md` — this guide
 
 ## Install on a TI-84 Evo
 
+### First-time install (or updating from an older build)
+
 1. Unzip the download so the `evo/` folder is extracted on your computer.
-2. Open [TI-84 Evo Connect](https://connectevo.ti.com) and connect your calculator (see the [Evo Connect User Guide](https://education.ti.com/en/product-resources/eguides/eguide-84-evo/evo-connect-user-guide) for browser and cable steps).
-3. Transfer **all** `.py` files inside `evo/` **unchanged**. Do not rename or skip any file, because the modules import one another by exact filename.
-4. Open the Python app on your calculator and run `APSTATS`.
+2. Open [TI-84 Evo Connect](https://connectevo.ti.com) and connect your calculator (the [Evo Connect User Guide](https://education.ti.com/en/product-resources/eguides/eguide-84-evo/evo-connect-user-guide) covers browser and cable setup).
+3. Transfer **all 19** `.py` files inside `evo/` **unchanged**. Do not rename or skip any file, because the modules import each other by exact filename.
+4. Open the Python app and run `APSTATS` for the full course or `MIDTERM` for semester review.
+
+### Single-file update for `MIDTERM.py`
+
+If your calculator already has the current full `APSTATS` build (the version with Greek/Math notation and the redesigned menus), you do not need to re-transfer everything. Exit the Python app, transfer only `evo/MIDTERM.py`, reopen Python, and run `MIDTERM`. It reuses the shared AP modules already on the calculator. If you have an older install from before the Math notation update, transfer all 19 files so `MIDTERM.py` has the matching `APUI.py`, `APRUN.py`, and card modules.
+
+### If running `MIDTERM` drops straight back to `>>>`
+
+The TI-84 Evo launches scripts by running `from MIDTERM import *`. The current `MIDTERM.py` calls `start()` at import time so the menu opens right away instead of returning straight to `>>>`.
+
+If `MIDTERM` still drops you to `>>>` (either from an earlier copy, or from running it twice in the same Python shell session where Python caches imported modules), do one of two things:
+
+- Type `start()` at `>>>` to open the menu immediately.
+- Or replace `evo/MIDTERM.py` with the current file, then exit and reopen the Python app so the calculator clears the cached module.
 
 ## Try It on Your Computer
 
-- **Windows (Python 3 installed):** Double-click `Try-APStats.cmd` inside the unzipped folder.
-- **macOS / Linux / terminal:** Run `python3 evo/APSTATS.py` from the unzipped folder.
+- **Windows (Python 3 installed):** Double-click `Try-APStats.cmd` for `APSTATS`, or run `python evo/MIDTERM.py` in a terminal from the unzipped folder.
+- **macOS / Linux / terminal:** Run `python3 evo/APSTATS.py` or `python3 evo/MIDTERM.py` from the unzipped folder.
 
-## Controls
+## Controls & Native Greek
 
-APSTATS opens directly to the unit menu. Screens use up to seven rows. Menus use native text with a blue highlight. Only changed rows are rewritten. Number entry uses the same display and shows the solver, step, requested value and current input.
+Both `APSTATS` and `MIDTERM` open straight to their main menu. Screens use up to seven rows with native text, a blue highlight bar, and partial row updates so only changed lines redraw. Number entry uses the same screen and shows the solver name, step number, active formula, prompt, and what you have typed so far.
 
-- Up and Down move the highlight or page through a result.
-- Right or Enter opens the selection or advances a page.
-- Left returns to the previous menu.
-- 2nd opens help for the highlighted item.
-- In the desktop terminal, type W, S, A, D or H followed by Enter for Up, Down, Left, Right or Help. Enter alone selects.
+**Moving through menus and results:**
 
-If your version already has Math notation, exit Python and replace only APUI.py. Reopen Python and run APSTATS.
+- **Up / Down** moves the highlight or pages through a result.
+- **Right / Enter** opens the highlighted item, advances to the next page, or closes the last page.
+- **Left** (or **CLEAR** on menus) goes back one screen.
+- **2nd** opens help for whatever is highlighted.
+- **Desktop terminal:** type `w` (Up), `s` (Down), `a` (Back), `d` (Select), or `h` (Help) and press Enter. Pressing Enter on a blank line also selects.
 
-Greek letters are on by default. To use words for the current session, open **Help / how to use → Math notation → Use words**. Sample statistics still use xbar and s.
+**Entering numbers and lists:**
 
-For z-scores, choose **Find z from x** when you have a raw score. Choose **Find x from z** when you have a standard score. With μ = 100 and σ = 15, x = 130 corresponds to z = 2.
+- Type digits, `.`, and `(-)` for negative values, then press **Enter** or **Right**. Use decimals for rates and levels (`.95` for 95%, `.05` for 5%).
+- **DEL** erases one character (or clears a selected list name). **CLEAR** empties the field. **Left** goes back to edit your previous input, or exits the solver from step 1.
+- **2nd** opens help for that prompt; **Left** closes help without wiping your entry.
+- For list prompts, type comma-separated values or press **Down** to pick `L1`–`L6`.
+- **Desktop terminal:** enter values directly, type `?` for help, or press Enter on a blank line to go back.
 
-**Entering values:**
+**Native Greek notation:**
 
-- Type digits, the decimal point and the negative sign as needed. Confirm with Enter or Right. Use .95 for 95% and .05 for 5%.
-- DEL removes the last character. CLEAR empties the field. Left reopens the previous answer or exits at the first step.
-- Press 2nd for help. Left closes help without changing your entry.
-- Separate list values with commas or press Down to choose L1 through L6.
-- On desktop, use ? for help and a blank line to go back.
+Greek symbols (`μ`, `σ`, `α`, `β`, `χ^2`) are on by default whenever the Python build supports them. If a build does not support Unicode Greek, the app automatically falls back to plain words (`mean`, `SD`, `level`, `Type II risk`, `chi-square`). Sample statistics always stay `xbar`, `s`, and `phat`/`pHat`.
 
-## Browse by topic
+To switch to plain words for the current session:
 
-Each unit includes **By course topic**. Select the number from your class materials to open its reading and related solvers. The [topic index](Coverage.md) lists all 55 topics. In a list prompt, try L1 through L6 to read an existing calculator list if the OS supports it. Comma-separated values work without list access.
+- In `MIDTERM`: **Math notation → Use words**
+- In `APSTATS`: **Help / how to use → Math notation → Use words**
 
-## What Is Inside
+The setting resets to Greek when you restart the app.
 
-The five units include 56 distinct tools and 72 study cards. The reference menus hold 48 FRQ templates, 20 formula-sheet cards and 38 off-sheet cards. Two tools appear in both inference units.
+**Quick tip on z-scores:** pick **Find z from x** when you start with a raw score, and **Find x from z** when you start with a standard score. With `μ = 100` and `σ = 15`, `x = 130` gives `z = 2`.
 
-- **Data & study design** (`Solve / show work` + `Concepts & conditions`): one-variable stats (center, spread, five-number summary, IQR outlier fences, whiskers), frequency tables, percentile rank, linear unit changes (`Y = a + bX`), category percentages and pie angles, ASCII histogram and dot plot, random selection/assignment, two-sample comparison, and missing value from a mean.
-- **Probability & RVs** (`Solve / show work` + `Concepts & conditions`): normal/inverse normal, z-score/raw value conversion, binomial probabilities, discrete random variable mean and SD, two-way table percentages, general probability rules (`and` / `or` / `given`), tree/Bayes reversal, at-least-one probabilities, binomial simulation, randomization test for difference of means, combinations (`nCr`), and uniform area (optional).
-- **Proportions & chi^2** (`Solve / show work` + `Concepts & conditions`): 1-prop and 2-prop z intervals and tests, chi-square tests of independence and homogeneity, sampling distributions for `p-hat` and `p1 - p2`, minimum `n` for a proportion, midpoint/margin from a CI, power-to-beta conversion, power for one proportion, and chi-square right-tail area.
-- **Means & paired data** (`Solve / show work` + `Concepts & conditions`): 1-mean, paired, and 2-mean (Welch) t intervals and tests from summaries or raw data, sampling distributions for `x-bar` and difference of means, t areas and critical values, midpoint/margin from a CI, and planning `n` for a mean (optional).
-- **Regression** (`Solve / show work` + `Concepts & conditions`): LSRL fit from paired data or summary stats (`r`, means, SDs), predicted `y`, residuals, explained variation (`r^2`), and ASCII scatterplots and residual plots.
-- **FRQ sentences**: fill-in-the-blank response frames where you substitute the problem's population, variables, units, and numbers.
-- **On formula sheet**: the equations printed on pages 228–229 of the Fall 2026 AP Statistics Course and Exam Description.
-- **Memorize & extras**: formulas, conditions, and shortcuts not printed on the formula sheet.
+## Midterm Edition (`MIDTERM`)
 
-## Required Material vs. Optional Extensions
+`MIDTERM` packages **33 calculators** and **135 cards** across five review sections and three reference menus (`Exam & controls` and `Math notation` are on the main menu too):
 
-The app separates required AP Statistics content from extra tools and off-sheet references:
+- **1A Data & graphs** (11 calculators, 14 cards): one-variable stats, frequency table, percentile rank, change units, category percentages, histogram, dot plot, modified boxplot, stem and leaf, compare samples, and missing value, plus SOCS/CUSS, boxplot reading, back-to-back stems, and z-score comparisons.
+- **1B Collecting data** (1 calculator, 16 cards): random selection/assignment plus sampling, experimental design, factor combinations, confounding, before-vs-after issues, and ethics.
+- **2A Probability** (5 calculators, 12 cards): two-way percentages, and/or/given rules, tree/Bayes reversal, at-least-one probabilities, and binomial trial simulation, plus conditional probability, denominators, and expected counts.
+- **2B Distributions** (9 calculators, 15 cards): normal/inverse, z-score/raw value, missing normal input, binomial, discrete distribution, discrete event area, combinations, uniform area (for constant density), and **Add / subtract RVs** directly on the 2B menu. Concept cards cover density curves, normal sketches, discrete vs. continuous variables, binomial wording/traps, raffle net gain, plus conceptual cards on sampling variability and randomization.
+- **5 Regression** (7 calculators, 12 cards): fit paired data, fit from summaries, predict `y`, residual, explained variation (`r^2`), scatterplot, and residual plot, plus DUST, how `r` changes, influential points, and reading `R^2` percentages.
+- **Filtered reference menus:** **FRQ sentences** (32 cards), **On formula sheet** (8 cards), and **Memorize** (26 cards), all trimmed to the five midterm sections.
+- **Exam & controls:** quick breakdown (25 MCQs: Unit 1 / Ch 1–2 at 35–40%, Unit 2 / Ch 3–4 at 30–40%, Unit 5 / Ch 10 at 20–30%; plus 3 FRQs, no inference) and key reminders.
 
-- **Printed formula sheet vs. off-sheet:** `On formula sheet` matches the Fall 2026 CED formula sheet (pages 228–229). `Memorize & extras` holds formulas and condition checks you need to know without the sheet, plus a few optional topics.
-- **Optional extensions:** `Uniform area` (Unit 2) and `Plan n for mean` (Unit 4, normal approximation using a planning SD) are optional. Extra utilities such as numeric power calculation (`Power for one p`), `Randomization test`, and `Missing value` go beyond standard required calculations. Check what your teacher covers and expects.
+**What is excluded from `MIDTERM`:** all formal inference from Units 3 and 4 (confidence intervals, 1- and 2-sample z/t tests, chi-square tests, sampling-distribution solvers, power, and minimum sample size calculators), plus the `Randomization test` solver. Sampling variability and one-shuffle randomization appear only as concept cards in `2B Distributions`.
 
-## Worked Example: One-Proportion Z-Test
+### Midterm Example: Adding and Subtracting Independent RVs
 
-Suppose you test `H0: p = 0.5` against `Ha: p > 0.5` at `alpha = 0.05` with `x = 55` successes in `n = 100` trials.
+Suppose independent random variables `X` and `Y` have `μ X = 50`, `σ X = 3` and `μ Y = 20`, `σ Y = 4`.
 
-1. From the home menu, open **Proportions & chi^2** -> **Solve / show work** -> **1 prop z test**.
-2. Enter the prompts in order:
-   - `Sample size n`: `100`
-   - `Successes x`: `55`
-   - `Null value`: `.5`
-   - `Alternative`: select **Higher**
-   - `Alpha e.g. .05`: `.05`
-3. Page through the output:
-   - Sample proportion: `pHat = 55/100 = 0.55`
+1. Open `MIDTERM` → **2B Distributions** → **Add / subtract RVs**.
+2. Enter the four prompts in order:
+   - `μ X = mean X`: `50`
+   - `σ X = SD X`: `3`
+   - `μ Y = mean Y`: `20`
+   - `σ Y = SD Y`: `4`
+3. Read the output:
+   - `Mean X+Y = 70`, `Mean X-Y = 30`, `Mean Y-X = -30`
+   - For all three: `Var = (3)^2+(4)^2`, `Variance = 25`, `SD = sqrt(Var) = 5`
+
+Independent variances always add, even when you subtract `X - Y` or `Y - X`. Never subtract standard deviations.
+
+## Full Course (`APSTATS`)
+
+`APSTATS` covers all five Fall 2026 AP Statistics units with **56 distinct calculators** (58 menu entries, because `CI to estimate & ME` and `Check a CI claim` appear in both inference units) and **178 cards** (72 unit concept/condition cards, 48 FRQ sentence templates, 20 printed formula-sheet cards, and 38 off-sheet memorize & extra cards).
+
+Each unit also includes **By course topic**. Pick the topic number from your class materials to open its study cards and matching calculators together. [Coverage.md](Coverage.md) lists all 55 topics.
+
+- **Data & study design** (`Solve / show work`, `Concepts & conditions`, `By course topic`): one-variable stats (center, spread, five-number summary, IQR outlier fences, whiskers), frequency tables, percentile rank, unit changes (`Y = a + bX`), category percentages and pie angles, ASCII histogram, dot plot, modified boxplot, stem-and-leaf plot, random selection/assignment, two-sample comparison, and missing value from a mean.
+- **Probability & RVs**: normal/inverse normal, z-score/raw value conversion, missing normal input (recover `μ` or `σ`), binomial probabilities, discrete random variable mean/SD, discrete event area, two-way table percentages, general probability rules (`and` / `or` / `given`), tree/Bayes reversal, at-least-one probabilities, binomial simulation, randomization test for difference of means, combinations (`nCr`), and uniform area (optional).
+- **Proportions & `χ^2`**: 1-prop and 2-prop z intervals and tests, chi-square tests of independence and homogeneity, sampling distributions for `p-hat` and `p1 - p2`, minimum `n` for a proportion, CI midpoint/margin, checking a CI claim, power-to-beta conversion, numeric power for one proportion, and chi-square right-tail area.
+- **Means & paired data**: 1-mean, paired, and 2-mean (Welch) t intervals and tests from summaries or raw data, sampling distributions for `x-bar` and difference of means, t areas and critical values, CI midpoint/margin, checking a CI claim, and planning `n` for a mean (optional).
+- **Regression**: LSRL fit from paired data or summary stats (`r`, means, SDs), predicted `y`, residuals, explained variation (`r^2`), and ASCII scatterplots and residual plots.
+- **FRQ sentences:** fill-in-the-blank templates where you plug in the problem's population, variables, units, and numbers.
+- **On formula sheet:** equations printed on pages 228–229 of the Fall 2026 AP Statistics Course and Exam Description.
+- **Memorize & extras:** formulas, conditions, and shortcuts not printed on the formula sheet.
+
+### Required Material vs. Optional Extensions
+
+- **Printed sheet vs. off-sheet:** `On formula sheet` matches pages 228–229 of the Fall 2026 CED. `Memorize & extras` holds what you need to know without the sheet, plus optional tools.
+- **Optional extensions:** `Uniform area` (Unit 2) and `Plan n for mean` (Unit 4, normal approximation using a planning SD) are optional. Extra utilities like `Power for one p`, `Randomization test`, and `Missing value` go beyond standard required calculations. Check what your teacher expects.
+
+### Full-Course Example: One-Proportion Z-Test
+
+Test `H0: p = 0.5` against `Ha: p > 0.5` at `α = 0.05` with `x = 55` successes in `n = 100` trials:
+
+1. From `APSTATS`, open **Proportions & χ^2** → **Solve / show work** → **1 prop z test**.
+2. Enter each prompt in order:
+   - `n = sample size`: `100`
+   - `x = success count`: `55`
+   - `p0 = claimed rate`: `.5`
+   - `Claim direction`: select **Higher** (`Ha: p > p0`)
+   - `α = significance`: `.05`
+3. Page through the result:
+   - Sample proportion: `pHat=55/100 = 0.55`
    - Hypotheses: `H0 p = 0.5`, `Ha p > 0.5`
    - Large-counts check under `H0`: `Expected 50, 50` (`All counts >=10.`)
-   - Standard error and test statistic: `SE = 0.05`, `z = (0.55 - 0.5) / 0.05 = 1` (right tail)
-   - Result: `p-value = 0.1586553`, `alpha = 0.05`
-   - Decision: `p > alpha. Fail to reject H0. Insufficient evidence for p > 0.5.`
+   - Standard error and z-score: `SE = 0.05`, `z = (0.55 - 0.5) / 0.05 = 1` (`Right tail`)
+   - Result: `p-value = 0.1586553`, `α = 0.05`
+   - Decision: `p > α. Fail to reject H0. Insufficient evidence for p > 0.5.`
 
-The solver checks expected counts automatically, but you still need to define `p` in context and verify random sampling/assignment and the 10% condition (`N >= 10n` when sampling without replacement).
+The solver checks expected counts for you, but you still need to define `p` in context and verify random sampling/assignment and the 10% condition (`N >= 10n` when sampling without replacement).
 
-## Reading results
+## Reading Results
 
-The sketches use a small text grid. Close points and boxplot markers may overlap. Use the numerical summaries to check them. For chi-square inference, Topic 3.14 asks for expected counts greater than 5. The program flags an expected count of exactly 5 for review.
+The ASCII plots use a small text grid, so close points and boxplot markers can overlap. Double-check them against the numeric summary. For chi-square inference, Topic 3.14 calls for expected counts strictly greater than 5; the solver flags an expected count of exactly 5 for review.
 
-## Screen captures
+## Screen Captures
 
-These previews use desktop output styled to approximate the native calculator display. Calculator font and spacing may vary.
+These previews come from desktop output styled to match the calculator layout. Font metrics and spacing may differ slightly on the Evo.
 
 ![Main menu](screens/home.png) ![Topic index](screens/topics.png)
 ![Work](screens/work.png) ![Scatterplot](screens/plot.png)
 ![Test output](screens/test.png) ![FRQ sentence](screens/frq.png)
 ![Formula reference](screens/formula.png) ![Context help](screens/help.png)
 
-## Calculator compatibility
+## Calculator Compatibility & Self-Check
 
-You only transfer the 18 Python files in `evo/`. No pip packages or separate libraries are needed on the calculator. The program uses `sqrt`, `log`, `exp` and `ceil` from `math`. Simulations use `random` and `randint` or fall back to `getrandbits` on smaller Python builds. SciPy is used only for desktop testing.
+You only transfer the 19 Python files in `evo/`. No pip packages or extra libraries are needed on the calculator. The math modules rely only on `sqrt`, `log`, `exp`, and `ceil` from `math`, and simulations use `random` / `randint` or fall back to `urandom.getrandbits` on stripped-down MicroPython builds. SciPy is used only in desktop tests.
 
-Open **Help / how to use → Calculator self-check** to load the modules and check sample normal, t, chi-square, binomial and regression results, plus the random generator. This also reports whether the optional TI functions are present. It does not change your lists. A pass cannot verify the physical keys or read access to a particular list.
+In `APSTATS`, open **Help / how to use → Calculator self-check** to load the modules and check sample normal, t, chi-square, binomial, regression, and random-generator outputs. It also reports whether the optional TI key and list APIs are present, without changing your lists. A passing self-check cannot verify physical keycodes or read permissions for a specific list.
 
-If a list cannot be read, enter comma-separated values. Keep data lists short if memory is low. The self-check loads every section at once, so restarting the app before a large calculation can help.
+If a calculator list (`L1`–`L6`) cannot be read, enter comma-separated values instead. Keep raw data lists short if memory gets tight. Because the self-check imports every section at once, restarting the app before a big calculation helps free RAM.
 
-## Current Testing Status
+## Testing & Simulator Scope
 
-Only simulated checks have been run so far:
+The full-course menu, blue selection bar and Greek letters have worked on a physical TI-84 Evo. The automated tests below use simulations. The updated midterm launcher and list import still need confirmation on the calculator.
 
-- **CPython:** automated numeric comparisons against SciPy for distributions, intervals, tests, and regression, plus menu navigation, input validation, and 24-character line-wrapping checks.
-- **WebAssembly MicroPython:** full module loading and solver execution on the WebAssembly port. Its memory allocator can grow beyond the initial heap size.
-- **32-bit MicroPython 1.13 for Windows:** replayed 291 menu paths from the extracted ZIP in a single process with a fixed 190 KiB heap. This is a compatibility test on a separate interpreter build. TI firmware may use different settings.
-- **ARM processor emulation:** Unicorn ran a Cortex-M33 build of MicroPython 1.13 with double precision and a 190 KiB heap. The test loaded all 18 Python files from the ZIP, exercised 291 menu paths and checked 830 distribution results against SciPy. A separate keyboard replay reproduced the worked example. This build exposed the random generator as `urandom.getrandbits`, which the program now supports. The test supplied text input and captured output over an emulated serial port. It did not run TI firmware.
-
-The updated keypad and native text controls were tested with simulated TI calls. Their behavior on the physical Evo still needs confirmation.
+- **CPython:** automated comparisons against SciPy for distributions, intervals, tests, and regression; menu navigation, input validation, 24-character wrapping, native text/keypad mocks, Greek/plain switching, all **291 full-course routes**, and all **171 midterm routes** (including `from MIDTERM import *` startup and `Add / subtract RVs`).
+- **WebAssembly MicroPython:** module loading and solver runs on the WebAssembly port (its heap can grow past the initial size, so it does not enforce a strict ceiling).
+- **32-bit MicroPython 1.13 (Windows):** replayed all **291 full-course routes** from the extracted ZIP in one process with a fixed 190 KiB heap.
+- **ARM Cortex-M33 emulation (Unicorn + MicroPython 1.13):** double precision with a 190 KiB heap, loading all **19 Python files** directly from `APSTATS-Evo.zip`. Replayed all **291 full-course routes** (`APSTATS`) and all **171 midterm routes** (`MIDTERM`, including `from MIDTERM import *` startup), reproduced the 1-proportion z-test keypad replay, and checked **830 distribution values** against SciPy. This build exposed randomness via `urandom.getrandbits`, which the code supports. It runs over an emulated serial port, not TI firmware.
 
 ## Sources
 
 - [TI-84 Evo product specifications](https://education.ti.com/en/products/calculators/graphing-calculators/ti-84-evo)
 - [TI-Python module list for the related CE model](https://education.ti.com/html/webhelp/eg_ti84pluscepy/en/content/eg_pythonappprog/m_appendix/m_modcontent560.HTML)
 - [TI-Planet's Evo Python measurements](https://tiplanet.org/forum/viewtopic.php?f=41&lang=en&t=27494)
-
 - [AP Statistics Course and Exam Description (Fall 2026 PDF, formula sheet pages 228–229)](https://apcentral.collegeboard.org/media/pdf/ap-statistics-course-and-exam-description.pdf)
 - [AP Statistics Future Revisions (College Board)](https://apcentral.collegeboard.org/courses/ap-statistics/future-revisions)
 - [TI-84 Evo Connect User Guide (Texas Instruments)](https://education.ti.com/en/product-resources/eguides/eguide-84-evo/evo-connect-user-guide)

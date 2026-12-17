@@ -52,7 +52,7 @@ while True:
  low=min(low,gc.mem_free())
 printer('ARM PASS',count,low)
 """
-def run(driver,live=False):
+def run(driver,live=False,routes=None):
  cpu=Uc(UC_ARCH_ARM,UC_MODE_THUMB|UC_MODE_MCLASS)
  cpu.ctl_set_cpu_model(UC_CPU_ARM_CORTEX_M33)
  cpu.mem_map(0,4194304)
@@ -64,10 +64,12 @@ def run(driver,live=False):
  cpu.mem_map(0x200f0000,4096)
  with zipfile.ZipFile(root/'APSTATS-Evo.zip') as z:
   files={Path(p).name:z.read(p) for p in z.namelist() if p.startswith('evo/') and p.endswith('.py')}
- assert len(files)==18
+ assert 'MIDTERM.py' in files and 'APSTATS.py' in files
  files['DRIVER.py']=driver.encode()
  if 'addr=0x200e0000' in driver:
-  from navigation import sequences
+  if routes is None:
+   from navigation import sequences
+  else:sequences=routes
   paths=['|'.join(seq).encode() for seq in sequences]
   cpu.mem_write(0x200e0000,b''.join(bytes([len(x)])+x for x in paths)+b'\0')
  cpu.mem_write(0x20000000,b''.join(k.encode()+b'\0'+v+b'\0' for k,v in files.items())+b'\0')

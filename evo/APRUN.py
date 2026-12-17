@@ -72,16 +72,15 @@ def diagnostic():
  try:
   from APINDEX import topics
   from APTOOLS import tools
-  import APDATA,APPROB,APINF,APEXTRA
   from APMATH import sf,inv,chi,binom,fit,randtools
-  n=sum([len(library(i)) for i in range(8)])
-  check(n==178 and sum([len(g) for g in topics])==55,"Check study files")
+  # Check the index without keeping all study modules in the Evo heap.
+  check(sum([len(g) for g in topics])==55,"Check study files")
   check(sum([len(g) for g in tools])==58,"Check APTOOLS")
   for a,b in [(sf(1),.158655254),(inv(.975,9),2.26215716),(chi(2,2),.36787944),(binom(10,.5,3)[0],.1171875),(fit([1,2,3],[2,4,6])[1],2)]:
    check(abs(a-b)<.00001,"Math check failed")
   u,k=randtools()
   check(0<=u()<1 and 1<=k(1,6)<=6,"Random check failed")
-  s="PASS: modules, content, math and random.\n"
+  s="PASS: index, tools, math and random.\n"
   s+="Key API: "+("found" if wait_key else "desktop")+"\n"
   try:
    from ti_system import recall_list
@@ -101,7 +100,7 @@ def start():
   if g<0 or g==9:return
   try:
    if g==8:
-    item=menu("Help",["Using AP Stats","Calculator self-check","Math notation"],[tips[g],"Load all modules and check example answers. Leaves your lists unchanged.","Preview native Greek letters or use plain words."])
+    item=menu("Help",["Using AP Stats","Calculator self-check","Math notation"],[tips[g],"Check the index, solver list and example answers. Leaves your lists unchanged.","Preview native Greek letters or use plain words."])
     if item==0:show("Using AP Stats",tips[g])
     if item==1:show("Self-check",diagnostic())
     if item==2:symbol_menu()

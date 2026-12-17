@@ -207,7 +207,7 @@ AP STATS 26-27 1/2
  Means & paired data
  Regression
 < Back  > Open  2nd Help
-PASS: modules, content, math and random.
+PASS: index, tools, math and random.
 Key API: desktop
 Use comma lists.
 
@@ -431,4 +431,4 @@ Significance level
 DEL Erase CLR Reset
 < Back  > OK  2nd Help
 ARM keypad replay passed
-ARM PASS 291 45376
+ARM PASS 291 45696

@@ -28,7 +28,7 @@ Extract the archive into a regular folder before transferring or running anythin
 
 ### Single-file update for `MIDTERM.py`
 
-If your calculator already has the current full `APSTATS` build (the version with Greek/Math notation and the redesigned menus), you do not need to re-transfer everything. Exit the Python app, transfer only `evo/MIDTERM.py`, reopen Python, and run `MIDTERM`. It reuses the shared AP modules already on the calculator. If you have an older install from before the Math notation update, transfer all 19 files so `MIDTERM.py` has the matching `APUI.py`, `APRUN.py`, and card modules.
+If you installed the previous release, replace `APUI.py` and `APRUN.py` for both launchers. These files fix the claim-direction menu and lower self-check memory use. Also transfer `MIDTERM.py` if it is missing or returns immediately to the shell. Exit and reopen the Python app after transfer. For older or incomplete installations, transfer all 19 files.
 
 ### If running `MIDTERM` drops straight back to `>>>`
 
@@ -154,7 +154,9 @@ The ASCII plots use a small text grid, so close points and boxplot markers can o
 
 ## Screen Captures
 
-These previews come from desktop output styled to match the calculator layout. Font metrics and spacing may differ slightly on the Evo.
+The [official TI-84 Evo simulator](https://ti84evo.ti.com/84evo/) ran both launchers. These screenshots show the [midterm menu](screens/evo-midterm.png), [Greek notation](screens/evo-greek.png), [z-score](screens/evo-z-score.png), [combined means](screens/evo-means.png), [variance](screens/evo-variance.png), [one-proportion test](screens/evo-z-test.png) and [self-check](screens/evo-self-check.png).
+
+The previews below come from desktop output styled to match the calculator layout. Font metrics and spacing may differ slightly on the Evo.
 
 ![Main menu](screens/home.png) ![Topic index](screens/topics.png)
 ![Work](screens/work.png) ![Scatterplot](screens/plot.png)
@@ -165,9 +167,9 @@ These previews come from desktop output styled to match the calculator layout. F
 
 You only transfer the 19 Python files in `evo/`. No pip packages or extra libraries are needed on the calculator. The math modules rely only on `sqrt`, `log`, `exp`, and `ceil` from `math`, and simulations use `random` / `randint` or fall back to `urandom.getrandbits` on stripped-down MicroPython builds. SciPy is used only in desktop tests.
 
-In `APSTATS`, open **Help / how to use → Calculator self-check** to load the modules and check sample normal, t, chi-square, binomial, regression, and random-generator outputs. It also reports whether the optional TI key and list APIs are present, without changing your lists. A passing self-check cannot verify physical keycodes or read permissions for a specific list.
+In `APSTATS`, open **Help / how to use → Calculator self-check** to check the topic index, solver list and sample normal, t, chi-square, binomial, regression, and random-generator outputs. It also reports whether the optional TI key and list APIs are present, without changing your lists. A passing self-check cannot verify physical keycodes or read permissions for a specific list.
 
-If a calculator list (`L1`–`L6`) cannot be read, enter comma-separated values instead. Keep raw data lists short if memory gets tight. Because the self-check imports every section at once, restarting the app before a big calculation helps free RAM.
+If a calculator list (`L1`–`L6`) cannot be read, enter comma-separated values instead. Keep raw data lists short if memory gets tight. The self-check leaves the study cards unloaded to conserve memory. Restart Python if you run low after browsing several sections.
 
 ## Testing & Simulator Scope
 

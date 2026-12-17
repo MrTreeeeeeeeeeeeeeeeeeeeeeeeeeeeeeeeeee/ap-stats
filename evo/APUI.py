@@ -133,10 +133,21 @@ def show(title,s):
   if k in ("s","d") and not last:i+=5
 
 def menu(title,items,helptext=None,i=0,notes=None):
- items=[notation(x) for x in items]
+ # The Evo has a shallow Python stack. Avoid nested comprehension frames.
+ labels=[]
+ for item in items:labels.append(notation(item))
+ items=labels
  if notes:
-  notes=[[notation(line) for line in group] for group in notes]
- if type(title)==list:title=[notation(t) for t in title]
+  converted=[]
+  for group in notes:
+   lines=[]
+   for line in group:lines.append(notation(line))
+   converted.append(lines)
+  notes=converted
+ if type(title)==list:
+  headings=[]
+  for t in title:headings.append(notation(t))
+  title=headings
  else:title=notation(title)
  while True:
   heading=title[i] if type(title)==list else title

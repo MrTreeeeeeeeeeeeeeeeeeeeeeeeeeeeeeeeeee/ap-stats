@@ -1,0 +1,201 @@
+(name='micropython', version=(1, 13, 0))
+
+
+
+
+AP STATS 26-27 1/10
+>1 Data & study design
+ 2 Probability & RVs
+ 3 Proportions & chi^2
+ 4 Means & paired data
+ 5 Regression
+8^ 2v 6Pg 4Help 0Back
+
+
+
+
+AP STATS 26-27 2/10
+ 1 Data & study design
+>2 Probability & RVs
+ 3 Proportions & chi^2
+ 4 Means & paired data
+ 5 Regression
+8^ 2v 6Pg 4Help 0Back
+
+
+
+
+AP STATS 26-27 3/10
+ 1 Data & study design
+ 2 Probability & RVs
+>3 Proportions & chi^2
+ 4 Means & paired data
+ 5 Regression
+8^ 2v 6Pg 4Help 0Back
+
+
+
+
+3 Proportions & c 1/3
+>Solve / show work
+ Concepts & conditions
+ By course topic
+8^ 2v 6Pg 4Help 0Back
+
+
+
+
+U3 / Solve 1/13
+>1 prop z interval
+ 1 prop z test
+ 2 prop z interval
+ 2 prop z test
+ Chi-square table
+8^ 2v 6Pg 4Help 0Back
+
+
+
+
+U3 / Solve 2/13
+ 1 prop z interval
+>1 prop z test
+ 2 prop z interval
+ 2 prop z test
+ Chi-square table
+8^ 2v 6Pg 4Help 0Back
+
+
+
+
+Sample size n
+Positive whole number
+Blank back, ? help
+Number of cases in this
+group.
+
+
+
+
+Successes x
+Count, 0 or more
+Blank back, ? help
+How many cases have the
+trait?
+
+
+
+
+Null value
+Decimal between 0 and 1
+Blank back, ? help
+
+
+
+
+Alternative 1/3
+>Less than
+ Greater than
+ Different
+8^ 2v 6Pg 4Help 0Back
+
+
+
+
+Alternative 2/3
+ Less than
+>Greater than
+ Different
+8^ 2v 6Pg 4Help 0Back
+
+
+
+
+Alpha e.g. .05
+Decimal between 0 and 1
+Blank back, ? help
+Chance of rejecting a
+true null, set before
+the test.
+
+
+
+
+1 prop z test
+one proportion z test
+Define p for the
+population in context.
+Check random sampling or
+assignment. For sampling
+without replacement
+8 Prev 0 Back ENT Next
+
+
+
+
+1 prop z test
+check N>=10n per group.
+pHat=55/100 = 0.55
+H0 p = 0.5
+Ha p > 0.5
+Expected 50, 50
+All counts >=10.
+8 Prev 0 Back ENT Next
+
+
+
+
+1 prop z test
+SE=sqrt(p(1-p)/n)
+Variance used = 0.0025
+estimate = 0.55
+SE = 0.05
+z=(0.55-0.5)/0.05
+z = 1
+8 Prev 0 Back ENT Next
+
+
+
+
+1 prop z test
+Right tail
+p-value = 0.1586553
+alpha = 0.05
+p > alpha. Fail to
+reject H0. Insufficient
+evidence for p > 0.5.
+8 Prev 0 Back ENT Next
+
+
+
+
+U3 / Solve 2/13
+ 1 prop z interval
+>1 prop z test
+ 2 prop z interval
+ 2 prop z test
+ Chi-square table
+8^ 2v 6Pg 4Help 0Back
+
+
+
+
+3 Proportions & c 1/3
+>Solve / show work
+ Concepts & conditions
+ By course topic
+8^ 2v 6Pg 4Help 0Back
+
+
+
+
+AP STATS 26-27 3/10
+ 1 Data & study design
+ 2 Probability & RVs
+>3 Proportions & chi^2
+ 4 Means & paired data
+ 5 Regression
+8^ 2v 6Pg 4Help 0Back
+PASS: modules, content, math and random.
+Key API: number mode
+Use comma lists.
+ARM PASS 291 43568

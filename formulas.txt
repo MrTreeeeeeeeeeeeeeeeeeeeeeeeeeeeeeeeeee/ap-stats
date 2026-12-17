@@ -1,0 +1,60 @@
+S|Sample Mean|xbar=(1/n)*sum(x_i)=sum(x_i)/n. x_i=data values, n=sample size, xbar=sample mean. Use as center measure for roughly symmetric quantitative data without strong outliers.
+S|Sample Std Dev|s=sqrt((1/(n-1))*sum((x_i-xbar)^2))=sqrt(sum((x_i-xbar)^2)/(n-1)). x_i=values, xbar=mean, n=size, s=sample SD. Use for typical distance from mean in symmetric data.
+S|LSRL Predicted Value|y_hat=a+b*x. y_hat=predicted response, a=y-intercept, b=slope, x=explanatory value. Use to predict y from x using a fitted linear regression line (avoid extrapolation).
+S|General Addition Rule|P(A or B)=P(A)+P(B)-P(A and B). P(A), P(B)=event probs, P(A and B)=both occur. Use for union probability of any two events without double-counting overlap.
+S|Conditional Prob|P(A given B)=P(A and B)/P(B). P(A and B)=joint prob, P(B)=prob of given event (>0). Use to find prob of A restricted to outcomes where B occurs.
+S|Discrete RV Mean & SD|mu_X=E(X)=sum(x_i*P(x_i)); sigma_X=sqrt(sum((x_i-mu_X)^2*P(x_i))). x_i=value, P(x_i)=prob, mu_X=mean, sigma_X=SD. Use for expected value and spread of discrete RV X.
+S|Binomial Probability|P(X=x)=nCr(n,x)*p^x*(1-p)^(n-x), x=0,1,...,n. n=fixed trials, x=successes, p=success prob. Use for exact count of successes in independent binary trials with fixed p.
+S|Binomial Mean & SD|mu_X=n*p; sigma_X=sqrt(n*p*(1-p)). n=trials, p=success prob, mu_X=mean, sigma_X=SD. Use for center and spread of binomial count X (or Normal approx if n*p,n*(1-p)>=10).
+S|Test Statistic|test stat=(statistic-parameter)/(SE of statistic). statistic=sample est, parameter=null value, SE=std error. Use in significance tests to convert estimate to z or t.
+S|Confidence Interval|CI=statistic+/-(crit value)*(SE of statistic). statistic=point est, crit=z* or t*, SE=std error. Use to estimate an unknown population parameter at a chosen confidence level.
+S|Chi-Square Statistic|chi^2=sum((Observed-Expected)^2/Expected). Observed=table count, Expected=count under H0. Use for chi-square tests of homogeneity or independence on two-way tables.
+S|1-Prop Mean & SD|mu_(p_hat)=p; sigma_(p_hat)=sqrt(p*(1-p)/n). p=pop prop, p_hat=sample prop, n=size. Use for sampling dist of p_hat (10% cond) and SE in 1-prop z-test with null p0.
+S|1-Prop Std Error|SE_(p_hat)=sqrt(p_hat*(1-p_hat)/n). p_hat=sample prop, n=sample size. Use for 1-prop z-interval when true pop prop p is unknown and 10% condition holds.
+S|2-Prop Mean & SD|mu_(p_hat1-p_hat2)=p1-p2; sigma=sqrt(p1*(1-p1)/n1+p2*(1-p2)/n2). p1,p2=pop props, n1,n2=sizes. Use for sampling dist of difference between two independent sample props.
+S|2-Prop Unpooled SE|SE_(p_hat1-p_hat2)=sqrt(p_hat1*(1-p_hat1)/n1+p_hat2*(1-p_hat2)/n2). p_hat1,p_hat2=sample props, n1,n2=sizes. Use for 2-prop z-interval when p1=p2 is not assumed.
+S|2-Prop Pooled SE|SE=sqrt(p_hat_c*(1-p_hat_c))*sqrt(1/n1+1/n2), p_hat_c=(n1*p_hat1+n2*p_hat2)/(n1+n2). n1,n2=sizes, p_hat1,p_hat2=sample props, p_hat_c=pooled prop. Use in 2-prop z-test when H0 assumes p1=p2.
+S|1-Mean Mean & SD|mu_xbar=mu; sigma_xbar=sigma/sqrt(n). mu=pop mean, sigma=pop SD, n=sample size. Use for sampling dist of xbar when pop SD sigma is known and 10% condition holds.
+S|1-Mean Std Error|SE_xbar=s/sqrt(n). s=sample SD, n=sample size. Use for 1-sample t-interval and 1-sample t-test for a mean (or paired mean) when pop SD sigma is unknown.
+S|2-Mean Mean & SD|mu_(xbar1-xbar2)=mu1-mu2; sigma=sqrt(sigma1^2/n1+sigma2^2/n2). mu1,mu2=pop means, sigma1,sigma2=pop SDs, n1,n2=sizes. Use for sampling dist of diff of two indep means.
+S|2-Mean Std Error|SE_(xbar1-xbar2)=sqrt(s1^2/n1+s2^2/n2). s1,s2=sample SDs, n1,n2=sizes. Use for 2-sample t-interval and 2-sample t-test comparing two independent group means.
+M|Range & IQR|Range=max-min; IQR=Q3-Q1. Q1=25th pct, Q3=75th pct. Use IQR as resistant spread for skewed data or boxplots; range is sensitive to outliers.
+M|Outlier Fences (IQR)|Low outlier: x<Q1-1.5*IQR; High outlier: x>Q3+1.5*IQR. Q1,Q3=quartiles, IQR=Q3-Q1. Use to flag outliers in 1-variable quantitative data and modified boxplots.
+M|Sample Variance|s^2=sum((x_i-xbar)^2)/(n-1), so s=sqrt(s^2). x_i=values, xbar=mean, n=size. Use when given variance and needing SD, or computing spread in squared units.
+M|Z-Score & Inverse|z=(x-mu)/sigma (sample: (x-xbar)/s); x=mu+z*sigma. z=SDs from mean. Use to standardize values, compare across scales, or find Normal probs and values.
+M|Empirical Rule|For Normal N(mu,sigma): ~68% within mu+/-1*sigma, ~95% within mu+/-2*sigma, ~99.7% within mu+/-3*sigma. Use for quick Normal probability or interval estimates.
+M|Percentile|pct=100*(count of values<=x)/n. For Normal model: pct=100*P(X<=x)=100*normalcdf(-1E99,x,mu,sigma). Use to describe relative standing at or below value x.
+M|Linear Transformations|If Y=a+b*X: mean(Y)=a+b*mean(X), med(Y)=a+b*med(X), SD(Y)=abs(b)*SD(X), IQR(Y)=abs(b)*IQR(X), Var(Y)=b^2*Var(X). Adding a shifts center only; b scales center and spread.
+M|Valid Prob Model|0<=P(x_i)<=1 and sum(P(x_i))=1 for all discrete outcomes x_i. Total area under any continuous density curve equals 1; P(X=c)=0 so P(X<c)=P(X<=c) for continuous X.
+M|Complement & At Least 1|P(A^c)=1-P(A). For n indep trials with prob p: P(at least 1)=1-P(none)=1-(1-p)^n. Use when finding the opposite outcome is faster than summing cases.
+M|Multiplication Rule|P(A and B)=P(A)*P(B given A)=P(B)*P(A given B). Use to find joint probability of two events, especially along branches of a tree diagram.
+M|Independent Events|A and B are independent iff P(A given B)=P(A) iff P(A and B)=P(A)*P(B). Use to check independence in two-way tables or multiply probs of independent events.
+M|Mutually Exclusive|Disjoint events have P(A and B)=0, so P(A or B)=P(A)+P(B). If P(A)>0 and P(B)>0, mutually exclusive events are never independent.
+M|Total Prob & Bayes|P(B)=P(A)*P(B given A)+P(A^c)*P(B given A^c); P(A given B)=P(A)*P(B given A)/P(B). Use to reverse conditional probabilities from a tree diagram.
+M|Combinations nCr|nCr(n,x)=n!/(x!*(n-x)!), with 0!=1. n=total items, x=chosen items. Use to count ways to arrange x successes in n binomial trials.
+M|Binomial Cumulative|P(X>=k)=1-P(X<=k-1); P(X>k)=1-P(X<=k); P(a<=X<=b)=P(X<=b)-P(X<=a-1). Use with binomcdf(n,p,k) since binomial X takes integer values 0..n.
+M|Continuous Uniform|On [a,b]: height=1/(b-a), P(c<=X<=d)=(d-c)/(b-a) for a<=c<=d<=b, mean=(a+b)/2. Use for continuous RVs with constant density over an interval.
+M|10% Condition|n<=0.10*N (or 10*n<=N). n=sample size, N=pop size. Check when sampling without replacement so observations are approx independent and SD/SE formulas apply.
+M|Large Counts (Props)|n*p>=10 and n*(1-p)>=10 (use p_hat for CI, p0 for one test, pooled p for two-prop equality test; check each group). Check sampling dist of p_hat (or Binomial) is approx Normal.
+M|Normal Cond (Means)|Population is Normal, OR n>=30 (CLT), OR sample plot shows no strong skew/outliers (check both groups for 2-mean). Also check design and independence.
+M|ME & Est From CI|ME=(crit)*(SE). Given CI (L,U): point est=(L+U)/2 and ME=(U-L)/2. Use to recover statistic and margin of error from a printed interval.
+M|Common z* Criticals|90% CI: z*=1.645; 95% CI: z*=1.960; 99% CI: z*=2.576. Any level C: z*=invNorm((1+C)/2,0,1). Use for 1-prop and 2-prop z-intervals and sample size.
+M|Sample Size (1-Prop)|n>=p*(1-p)*((z*)/ME)^2; if p unknown use p=0.5 (max n). z*=crit value, ME=target margin of error. Always round n UP to next whole number.
+M|1-Prop Z-Test Stat|z=(p_hat-p0)/sqrt(p0*(1-p0)/n). p_hat=sample prop, p0=null prop, n=size. Use for 1-prop significance test (uses null p0 in SE, not p_hat).
+M|2-Prop Z-Test Stat|z=(p_hat1-p_hat2)/sqrt(p_hat_c*(1-p_hat_c)*(1/n1+1/n2)), p_hat_c=(x1+x2)/(n1+n2). x1,x2=success counts. Use to test H0: p1=p2 for two indep groups.
+M|Errors & Power|alpha=P(Type I: reject true H0); beta=P(Type II: fail to reject false H0); Power=1-beta=P(reject false H0). Increase Power via larger n, larger alpha, or larger effect.
+M|P-Value Decision Rule|If p-value<=alpha: reject H0 (convincing evidence for Ha). If p-value>alpha: fail to reject H0 (not convincing evidence for Ha). Never accept H0.
+M|Chi-Square Expected|E=(row total)*(col total)/(grand total). Use in chi-square tests of homogeneity or independence on two-way tables; Topic 3.14 asks for all E>5.
+M|Chi-Square 2-Way df|df=(r-1)*(c-1). r=number of rows, c=number of columns in two-way table (excluding totals). Right-tailed p-value=chi2cdf(chi^2,1E99,df).
+M|Sample Size (1-Mean)|Approx n>=((z*)*sigma/ME)^2. z*=crit value, sigma=known or estimated pop SD, ME=target margin of error. Always round n UP to next whole number.
+M|1-Sample t-Procedure|t=(xbar-mu0)/(s/sqrt(n)), CI=xbar+/-(t*)*(s/sqrt(n)), df=n-1. xbar=sample mean, mu0=null mean, s=sample SD, n=size. Use for 1 pop mean with sigma unknown.
+M|Paired t-Procedure|d_i=x1_i-x2_i; t=(d_bar-mu_d0)/(s_d/sqrt(n)), CI=d_bar+/-(t*)*(s_d/sqrt(n)), df=n-1. d_bar,s_d=mean,SD of diffs. Use for matched pairs or before/after data.
+M|2-Sample t-Procedure|t=((xbar1-xbar2)-0)/sqrt(s1^2/n1+s2^2/n2); CI=(xbar1-xbar2)+/-(t*)*SE. Conservative df=min(n1-1,n2-1) or Welch tech df. Use for two independent group means.
+M|Correlation r|r=(1/(n-1))*sum(((x_i-xbar)/s_x)*((y_i-ybar)/s_y)). -1<=r<=1, unitless, symmetric in x,y. Measures linear strength/direction only; not resistant to outliers.
+M|LSRL Slope b|b=r*(s_y/s_x). r=correlation, s_y=SD of y, s_x=SD of x. Predicted change in y per 1-unit increase in x; units are (y-units)/(x-units).
+M|LSRL Intercept a|a=ybar-b*xbar. xbar,ybar=means of x and y, b=slope. Predicted y when x=0; LSRL always passes through the point (xbar,ybar).
+M|Residual|e=y-y_hat (actual minus predicted). e>0 means point is above line (underpredicted). For LSRL, sum(e)=0 and mean(e)=0; plot e vs x to check linearity.
+M|Residual Std Dev (s)|s=sqrt(sum((y_i-y_hat_i)^2)/(n-2)). y_i=actual, y_hat_i=predicted, n=pairs, df=n-2. Measures typical prediction error (residual size) in units of y.
+M|Coeff of Det (R^2)|R^2=r^2=1-SSE/SST, SSE=sum((y-y_hat)^2), SST=sum((y-ybar)^2); r=sign(b)*sqrt(R^2). Fraction of variation in y explained by LSRL on x (use R-Sq, not R-Sq adj).
+
+

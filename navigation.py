@@ -1,0 +1,52 @@
+import sys,io,contextlib
+from unittest.mock import patch
+sys.path.insert(0,'evo')
+import APUI,APRUN,APINDEX,APTOOLS
+from cases import cases
+sequences=[]
+def select(i):
+ return ['2']*i+['']
+def check(route,expect):
+ sequences.append(route+['0']*7)
+ stream=io.StringIO()
+ with patch('builtins.input',side_effect=route+['0']*7),contextlib.redirect_stdout(stream):
+  APRUN.start()
+ s=stream.getvalue()
+ assert expect in s and 'Check inputs' not in s and 'Missing module' not in s,(route,expect,s[-500:])
+n=0
+for g,topics in enumerate(APINDEX.topics):
+ for i,(name,ids,codes) in enumerate(topics):
+  check(select(g)+select(2)+select(i)+[''],APRUN.library(g)[ids[0]][1].split(' ')[0])
+  n+=1
+for g in range(8):
+ for i,(name,body) in enumerate(APRUN.library(g)):
+  check((select(g)+select(1) if g<5 else select(g))+select(i),APUI.wrap(body)[0])
+def replay(g,i,code):
+ args=iter(cases[code].split())
+ path=iter(select(g)+select(0)+select(i))
+ buf=io.StringIO()
+ waiting=[]
+ def answer(prompt):
+  action=next(path,None)
+  if action!=None:return action
+  if waiting:return waiting.pop(0)
+  page=buf.getvalue().split('\n\n\n\n')[-1]
+  if 'Blank back' in page:return next(args)
+  if '4Help' in page:
+   waiting.extend(select(int(next(args))))
+   return waiting.pop(0)
+  assert 'Check inputs' not in page and APTOOLS.tools[g][i][0] in page,(code,page)
+  assert next(args,None)==None,code
+  waiting.extend(['0']*5)
+  return '0'
+ recorded=[]
+ def record(prompt):
+  value=answer(prompt)
+  recorded.append(value)
+  return value
+ with patch('builtins.input',side_effect=record),contextlib.redirect_stdout(buf):
+  APRUN.start()
+ sequences.append(recorded)
+for g,tools in enumerate(APTOOLS.tools):
+ for i,(title,tip,code) in enumerate(tools):replay(g,i,code)
+print(n,'topics,',sum(len(APRUN.library(g)) for g in range(8)),'cards and',sum(map(len,APTOOLS.tools)),'solver menu entries passed')

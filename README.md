@@ -34,9 +34,9 @@ APSTATS opens directly to the unit menu. Screens use up to seven rows. Menus use
 - 2nd opens help for the highlighted item.
 - In the desktop terminal, type W, S, A, D or H followed by Enter for Up, Down, Left, Right or Help. Enter alone selects.
 
-For an existing installation from the previous release, replace APUI.py and APRUN.py together. Exit Python before transferring, then reopen it and run APSTATS.
+If your version already has Math notation, exit Python and replace only APUI.py. Reopen Python and run APSTATS.
 
-The default display uses Mean and Standard deviation, shortened to SD in equations. Open **Help / how to use → Math notation** to preview μ, σ, α and β. If you see four clear symbols, select **Use Greek letters** for this session. Otherwise select **Use words**. Both use native text. Sample statistics still use xbar and s.
+Greek letters are on by default. To use words for the current session, open **Help / how to use → Math notation → Use words**. Sample statistics still use xbar and s.
 
 For z-scores, choose **Find z from x** when you have a raw score. Choose **Find x from z** when you have a standard score. With μ = 100 and σ = 15, x = 130 corresponds to z = 2.
 
@@ -62,7 +62,7 @@ The five units include 56 distinct tools and 72 study cards. The reference menus
 - **Means & paired data** (`Solve / show work` + `Concepts & conditions`): 1-mean, paired, and 2-mean (Welch) t intervals and tests from summaries or raw data, sampling distributions for `x-bar` and difference of means, t areas and critical values, midpoint/margin from a CI, and planning `n` for a mean (optional).
 - **Regression** (`Solve / show work` + `Concepts & conditions`): LSRL fit from paired data or summary stats (`r`, means, SDs), predicted `y`, residuals, explained variation (`r^2`), and ASCII scatterplots and residual plots.
 - **FRQ sentences**: fill-in-the-blank response frames where you substitute the problem's population, variables, units, and numbers.
-- **On formula sheet**: the equations printed on pages 228–229 of the Fall 2026 AP Statistics Course and Exam Description (shown in ASCII math notation).
+- **On formula sheet**: the equations printed on pages 228–229 of the Fall 2026 AP Statistics Course and Exam Description.
 - **Memorize & extras**: formulas, conditions, and shortcuts not printed on the formula sheet.
 
 ## Required Material vs. Optional Extensions

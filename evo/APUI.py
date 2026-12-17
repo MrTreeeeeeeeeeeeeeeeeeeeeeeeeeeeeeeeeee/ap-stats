@@ -10,6 +10,7 @@ except ImportError:
 
 previous=None
 color=True
+menu_hint="< Back  > Open  2nd Help"
 
 def clear():
  global previous
@@ -21,10 +22,14 @@ def clear():
   except Exception:pass
  print("\n"*3)
 
-def screen(rows):
+def screen(rows,reading=False):
  global previous,color,disp_at
+ original=rows
  if disp_at:
   try:
+   # Native text positions are whole rows. Keep the choices stationary.
+   if rows and rows[-1]==menu_hint:
+    rows=rows[:1]+[""]+rows[1:-1]+[""]+rows[-1:]
    if previous is None:
     disp_clr()
     previous=[]
@@ -32,27 +37,27 @@ def screen(rows):
     line=rows[j] if j<len(rows) else ""
     if j<len(previous) and line==previous[j]:continue
     # Only menu and entry rows use a selection marker.
-    selected=line.startswith(">") and rows[-1].endswith("2nd Help")
+    selected=not reading and line.startswith(">")
     if color:
      try:
       if selected:
-       label=line[1:].lstrip()
+       label=" "+line[1:].lstrip()
        disp_at(j+1,label+" "*(31-len(label)),"left",7,4)
       else:
-       label=line.lstrip() if rows[-1].endswith("2nd Help") else line
+       label=line
        disp_at(j+1,label or " ","left",0,7)
       continue
      except (TypeError,ValueError):
       color=False
       previous=None
-      return screen(rows)
+      return screen(original,reading)
     disp_at(j+1,line or " ","left")
    previous=rows
    return
   except Exception:
    disp_at=None
  clear()
- for line in rows:print(line)
+ for line in original:print(line)
 
 def key():
  while wait_key:
@@ -65,8 +70,12 @@ def key():
  # Desktop terminal only
  return input("").strip().lower() or "d"
 
-greek=False
-symbols=None
+try:
+ symbols=(chr(956),chr(963),chr(945),chr(946),chr(967)+"^2")
+ greek=True
+except (ValueError,OverflowError):
+ symbols=None
+ greek=False
 
 def notation(s):
  # Expand only whole math tokens, keeping words such as "must" intact.
@@ -90,22 +99,14 @@ def notation(s):
  return s
 
 def symbol_menu():
- global greek,symbols,previous
- greek=False
- try:
-  symbols=(chr(956),chr(963),chr(945),chr(946),chr(967)+"^2")
-  preview="   ".join(symbols[:4])
-  if disp_at:
-   disp_at(2,preview,"left")
-   previous=None
- except Exception:
-  previous=None
+ global greek
+ if not symbols:
   show("Plain text","Greek unavailable. Mean and SD will be used.")
   return
  choice=menu("Math notation",["Use words","Use Greek letters"],
-  ["Mean and standard deviation. SD in equations.","Only choose this if all four letters are readable. Applies until exit."],
-  0,[[preview,"See four letters?"],[preview,"See four letters?"]])
- greek=choice==1
+  ["Mean and standard deviation. SD in equations.","Greek symbols are the default. Changes last until exit."],
+  int(greek),[["Mean   SD   level"],["   ".join(symbols)]])
+ if choice>=0:greek=choice==1
 
 def wrap(s):
  s=notation(s)
@@ -125,7 +126,7 @@ def show(title,s):
  while True:
   last=i+5>=len(lines)
   footer="Up prev  < Back  > Done" if last else "Up prev  < Back  > Next"
-  screen([notation(title)[:24]]+lines[i:i+5]+[footer])
+  screen([notation(title)[:24]]+lines[i:i+5]+[footer],True)
   k=key()
   if k=="a" or (k=="d" and last):return
   if k=="w":i=max(0,i-5)
@@ -138,14 +139,14 @@ def menu(title,items,helptext=None,i=0,notes=None):
  if type(title)==list:title=[notation(t) for t in title]
  else:title=notation(title)
  while True:
-  pos=" "+str(i//5+1)+"/"+str((len(items)+4)//5) if len(items)>5 else ""
   heading=title[i] if type(title)==list else title
+  pos=" "+str(i//5+1)+"/"+str((len(items)+4)//5) if len(items)>5 else ""
   rows=[heading[:24-len(pos)]+pos]
   if notes:rows+=notes[i]
   j=i//5*5
   for t in range(j,min(j+5,len(items))):
    rows.append((">" if i==t else " ")+items[t][:23])
-  screen(rows+["< Back  > Open  2nd Help"])
+  screen(rows+[menu_hint])
   k=key()
   if k=="a":return -1
   if k=="d":return i

@@ -32,7 +32,7 @@ def replay(g,i,code):
   if waiting:return waiting.pop(0)
   page=buf.getvalue().split('\n\n\n\n')[-1]
   if 'Blank back' in page:return next(args)
-  if '2nd Help' in page:
+  if any(row.startswith('>') for row in page.splitlines()):
    waiting.extend(select(int(next(args))))
    return waiting.pop(0)
   assert 'Check inputs' not in page and APUI.notation(APTOOLS.tools[g][i][0]) in page,(code,page)

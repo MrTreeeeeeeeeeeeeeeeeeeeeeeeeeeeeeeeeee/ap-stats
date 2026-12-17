@@ -61,7 +61,7 @@ def unavailable(*args):
 with patch.object(APUI,'wait_key',side_effect=[25,34,24,26,105,21]):
  assert [APUI.key() for i in range(6)]==list('wsaddh')
 frames=[]
-with patch.object(APUI,'screen',side_effect=frames.append),patch.object(APUI,'wait_key',side_effect=[34,21,24,26,24,24]):
+with patch.object(APUI,'screen',side_effect=lambda rows,*args:frames.append(rows)),patch.object(APUI,'wait_key',side_effect=[34,21,24,26,24,24]):
  APRUN.start()
 assert all(len(f)<=7 and all(len(row)<=24 for row in f) for f in frames)
 assert frames[1][2].startswith('>Prob') and frames[2][0].startswith('Prob')
@@ -75,11 +75,14 @@ native=Mock()
 with patch.object(APUI,'disp_at',native),patch.object(APUI,'disp_clr',create=True) as clear:
  APUI.previous=None
  APUI.screen(frames[0])
- assert native.call_count==7 and clear.call_count==1
- assert native.call_args_list[1].args==(2,'Data & study design'.ljust(31),'left',7,4)
+ assert frames[0][0]=="AP STATS 26-27 1/2" and len(frames[0])==7
+ assert frames[0][-1]=="< Back  > Open  2nd Help"
+ assert native.call_count==9 and clear.call_count==1
+ assert native.call_args_list[2].args==(3,' Data & study design'.ljust(31),'left',7,4)
  native.reset_mock()
  APUI.screen(frames[1])
- assert [c.args[0] for c in native.call_args_list]==[2,3]
+ assert native.call_args_list[0].args[1]==" Data & study design"
+ assert [c.args[0] for c in native.call_args_list]==[3,4]
  assert native.call_args_list[1].args[-2:]==(7,4)
  native.reset_mock()
  APUI.screen(frames[1])
@@ -91,7 +94,7 @@ with patch.object(APUI,'disp_at',native),patch.object(APUI,'disp_clr',create=Tru
 print('Native menu: 2 updated rows per move, 0 for repeat, stale rows erased')
 def enter(seq,fn):
  frames=[]
- with patch.object(APUI,'screen',side_effect=frames.append),patch.object(APUI,'wait_key',side_effect=seq):
+ with patch.object(APUI,'screen',side_effect=lambda rows,*args:frames.append(rows)),patch.object(APUI,'wait_key',side_effect=seq):
   value=fn()
  assert all(len(f)<=7 and all(len(t)<=24 for t in f) for f in frames)
  return value,frames
@@ -121,14 +124,14 @@ with patch.object(APUI,'disp_at',native),patch.object(APUI,'disp_clr',create=Tru
  assert [c.args[0] for c in native.call_args_list]==[1,2,3,4,5,6,7,4,4]
  assert clear.call_count==1
 print('Native input: 1 updated row per digit')
-assert APUI.notation('must multiply mu1-mu2 by sigma')=='must multiply mean1-mean2 by SD'
-assert APUI.notation('z=(x-mu)/sigma')=='z=(x-mean)/SD'
-for greek,seq in [(True,[34,105]),(False,[105])]:
+assert APUI.greek
+assert APUI.notation('must multiply mu1-mu2 by sigma')=='must multiply \u03bc1-\u03bc2 by \u03c3'
+for greek,seq in [(True,[25,24]),(False,[25,105]),(True,[34,105])]:
  _,frames=enter(seq,APUI.symbol_menu)
  assert APUI.greek==greek
- assert frames[0][1]=='   '.join(map(chr,[956,963,945,946]))
+ assert frames[0][-2 if seq[0]==25 else -3].startswith('>')
  value,frames=enter([92,102,102,105,92,83,105,105,92,94,102,105],lambda:APUI.solve(APRUN.run,'P10','Z-score'))
  assert frames[0][1]==('z=(x-\u03bc)/\u03c3' if greek else 'z=(x-mean)/SD')
  if not greek:assert frames[0][2]=='Mean' and frames[4][2]=='Standard deviation'
-assert not APUI.greek
+assert APUI.greek
 print('Plain and Greek notation passed')

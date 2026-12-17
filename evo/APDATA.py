@@ -16,11 +16,11 @@ def data(i):
  if i==1:
   x=vec("Values")
   f=vec("Frequencies")
-  check(len(x)==len(f) and sum(f)<=1000,"Match lists, n<=1000")
+  check(len(x)==len(f),"Match lists")
+  check(all([b>=0 and int(b)==b for b in f]),"Whole counts only")
+  check(sum(f)<=1000,"Total n<=1000")
   y=[]
-  for a,b in zip(x,f):
-   check(b>=0 and int(b)==b,"Whole counts only")
-   y+=[a]*int(b)
+  for a,b in zip(x,f):y+=[a]*int(b)
   return one(y)
  if i==2:
   x=vec("Data")
@@ -83,7 +83,9 @@ def reg(i):
   v=ask("y mean")
   r=ask("Correlation r")
   check(abs(r)<=1,"Need -1 to 1")
-  b=r*ask("y SD","s")/ask("x SD","s")
+  sx=ask("x SD","s")
+  sy=ask("y SD","s")
+  b=r*sy/sx
   a=v-b*u
   s=""
  else:

@@ -80,13 +80,13 @@ cards=[
 ),
 ('1-Mean Mean & SD',
 'mu_xbar=mu; sigma_xbar=sigma/sqrt(n). mu=pop mean, sigma=pop SD, n=sample s'
-'ize. Use for sampling dist of xbar when pop SD sigma is known and 10% condi'
-'tion holds.'
+'ize. Use for sampling dist of xbar when population sigma is known and 10% c'
+'ondition holds.'
 ),
 ('1-Mean Std Error',
 'SE_xbar=s/sqrt(n). s=sample SD, n=sample size. Use for 1-sample t-interval '
-'and 1-sample t-test for a mean (or paired mean) when pop SD sigma is unknow'
-'n.'
+'and 1-sample t-test for a mean (or paired mean) when population sigma is un'
+'known.'
 ),
 ('2-Mean Mean & SD',
 'mu_(xbar1-xbar2)=mu1-mu2; sigma=sqrt(sigma1^2/n1+sigma2^2/n2). mu1,mu2=pop '

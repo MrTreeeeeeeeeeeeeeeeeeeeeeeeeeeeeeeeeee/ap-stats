@@ -30,7 +30,7 @@ with sync_playwright() as p:
   rows=c.splitlines()
   if c.endswith("2nd Help"):rows=rows[:1]+[""]+rows[1:-1]+[""]+rows[-1:]
   for row in rows:
-   selected=row.startswith(">") and "Up prev" not in c
+   selected=row.startswith(">") and not (c.endswith("> Done") or c.endswith("> Next"))
    if selected:row=" "+row[1:].lstrip()
 
    lines.append('<div class="'+('selected' if selected else '')+'">'+html.escape(row)+'</div>')

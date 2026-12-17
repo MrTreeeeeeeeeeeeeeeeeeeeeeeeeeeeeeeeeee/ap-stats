@@ -68,7 +68,8 @@ def run(driver,live=False,routes=None):
  files['DRIVER.py']=driver.encode()
  if 'addr=0x200e0000' in driver:
   if routes is None:
-   from navigation import sequences
+   from navigation import build_routes
+   sequences,_=build_routes()
   else:sequences=routes
   paths=['|'.join(seq).encode() for seq in sequences]
   cpu.mem_write(0x200e0000,b''.join(bytes([len(x)])+x for x in paths)+b'\0')

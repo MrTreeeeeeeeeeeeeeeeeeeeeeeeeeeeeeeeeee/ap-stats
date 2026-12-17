@@ -80,10 +80,10 @@ def extra(i):
   r=sf((p+e-q)/s)
   w=[l,r,l+r][t]
   m="Normal approximation\n"
-  if n*min(p,q,1-p,1-q)<10:m+="Small counts. Unreliable.\n"
+  if n*min(p,q,1-p,1-q)<10-1e-10:m+="Small counts. Unreliable.\n"
   if t!=1:m+=row("Reject below",p-e)
   if t!=0:m+=row("Reject above",p+e)
-  return m+row("Power at true p",w)+row("Beta",1-w)
+  return m+row("Power at true p",w)+row("beta",1-w)
  if i==4:
   random,randint=randtools()
   a=vec("Group 1")

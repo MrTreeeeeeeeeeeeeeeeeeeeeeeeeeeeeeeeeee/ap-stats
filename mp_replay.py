@@ -1,7 +1,8 @@
 """Replay all menus with the native MicroPython 1.13 Windows build."""
 import os,subprocess,sys,tempfile,zipfile
 from pathlib import Path
-from navigation import sequences
+from navigation import build_routes
+sequences,_=build_routes()
 runner="""import builtins,gc
 import APRUN
 from APMATH import randtools

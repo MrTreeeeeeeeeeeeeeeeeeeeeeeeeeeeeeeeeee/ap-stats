@@ -7,11 +7,11 @@ cards=[
 'n).'
 ),
 ('t-Distributions',
-'t-distributions are symmetric, bell-shaped curves centered at 0 with a narr'
-'ower peak and fatter tails than standard normal, reflecting extra uncertain'
-'ty when estimating unknown sigma with s. Indexed by degrees of freedom (df)'
-', the t-curve approaches standard normal as df grows; larger n narrows t-in'
-'tervals roughly as 1/sqrt(n).'
+'t-distributions are symmetric, bell-shaped curves centered at 0 with a lowe'
+'r peak and heavier tails (more spread) than standard normal, reflecting ext'
+'ra uncertainty when estimating unknown sigma with s. Indexed by degrees of '
+'freedom (df), the t-curve approaches standard normal as df grows; larger n '
+'narrows t-intervals roughly as 1/sqrt(n).'
 ),
 ('1-Sample t Conditions',
 'For a one-sample t-interval or t-test for mu (df = n - 1), verify: (1) Rand'

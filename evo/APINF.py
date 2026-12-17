@@ -144,13 +144,13 @@ def table(test):
  ok=True
  for i,a in enumerate(x):
   e=[rows[i]*v/n for v in cols]
-  if min(e)<=5:ok=False
+  if min(e)<=5+1e-10:ok=False
   u=[(v-w)**2/w for v,w in zip(a,e)]
   val+=sum(u)
   s+="E "+seq(e)+"\nParts "+seq(u)+"\n"
  df=(r-1)*(c-1)
  s+=("All E>5.\n" if ok else "Check E<=5 (3.14).\n")
- return s+row("df=(r-1)(c-1)",df)+row("Chi^2=sum parts",val)+"Right tail\n"+decision(chi(val,df),al,claim,ok)
+ return s+row("df=(r-1)(c-1)",df)+row("chi^2=sum parts",val)+"Right tail\n"+decision(chi(val,df),al,claim,ok)
 
 def plan(prop):
  k=inv((1+level())/2)

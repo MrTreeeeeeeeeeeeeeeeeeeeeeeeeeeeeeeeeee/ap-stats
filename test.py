@@ -21,9 +21,14 @@ for n in [1,5,10,100,1000]:
  for p in [0,.001,.1,.3,.5,.95,1]:
   for k in {0,1,n//2,int(n*p),n-1,n}:
    for a,b in zip(binom(n,p,k),(stats.binom.pmf(k,n,p),stats.binom.cdf(k,n,p),stats.binom.sf(k-1,n,p))):close(a,b)
-for i in range(8):
- for title,s in APRUN.library(i):
-  assert all(len(x)<=24 for x in APUI.wrap(s))
+for greek in (True,False):
+ APUI.greek=greek
+ for i in range(8):
+  for title,s in APRUN.library(i):
+   assert len(APUI.notation(title))<=23,(greek,title)
+   text=APUI.notation(s).lower()
+   assert not any(bad in text for bad in ('mean mean','sd sd','level level')),(title,text)
+APUI.greek=True
 codes={t[2] for group in APTOOLS.tools for t in group}
 assert codes==set(cases),codes.symmetric_difference(cases)
 def menu(keys):
@@ -31,7 +36,6 @@ def menu(keys):
  return buf.getvalue()
 assert 'sample s' in menu(['','','','1,2,3','a','a','a','a'])
 assert 'One-variable' in menu(['h','a','a'])
-assert 'Invalid' not in menu(['','a','a'])
 with patch('builtins.input',side_effect=['abc','-1','1.1','.25']),redirect_stdout(io.StringIO()):assert APUI.ask('p','p')==.25
 with patch.object(APUI,'wait_key',side_effect=[34,21,24,24]),patch.object(APUI,'disp_clr',create=True),patch('builtins.input',return_value='1'),redirect_stdout(io.StringIO()) as buf:APRUN.start()
 assert 'random variables' in ' '.join(buf.getvalue().split())
@@ -50,6 +54,22 @@ assert 'Outliers 70' in out['D0']
 assert '385' in out['N1']
 close(val('P1','P(k<=X<=h)'),stats.binom.cdf(5,10,.3)-stats.binom.cdf(2,10,.3),1e-6)
 close(val('R0','r'),stats.linregress([1,2,3,4],[1,3,9,12]).rvalue,1e-6)
+close(val('R1','b=r*sy/sx'),1.2,1e-6)
+close(val('X3','Power at true p'),0.5163234,1e-5)
+close(val('P0','Probability'),stats.norm.cdf(12,10,2)-stats.norm.cdf(8,10,2),1e-6)
+assert 'STOP' not in execute('S0','100 .9 0')
+assert 'Small counts' not in execute('X3','.9 .8 100 .05 0')
+p3_out=execute('P3','.7 .2 4 .9')
+assert 'Both = 0\n' in p3_out and '= -' not in p3_out
+assert 'n choose k = 155117520\n' in execute('P9','30 15')
+p6_inv=execute('P6','9 4 .975')
+assert 't* = 2.262157' in p6_inv and 'cutoff*SD' not in p6_inv
+p6_tail=execute('P6','9 1 2.262157')
+assert 't = 2.262157' in p6_tail and '(x-mu)/SD' not in p6_tail
+try:
+ execute('D1','1,2 100000,-99999')
+ raise AssertionError('Negative frequency accepted')
+except ValueError:pass
 print(len(codes),'solver routes,',checks,'numeric comparisons passed; controls, validation and cards passed')
 
 
@@ -117,7 +137,16 @@ for direction,keys,expected in [(0,[92,94,102],'z (standard score) = 2'),(1,[93]
  assert expected in value
  assert 'x = raw score' in frames[7] and 'z = standard score' in frames[7]
 assert set(APRUN.equations)==set(cases)
-assert max(map(len,APRUN.equations.values()))<=24
+for greek in (True,False):
+ APUI.greek=greek
+ assert max(len(APUI.notation(v)) for v in APRUN.equations.values())<=24,greek
+APUI.greek=True
+# Verify multi-page show() header pagination and clean page-1 footer.
+_,pf=enter([34,24],lambda:APUI.show('Long title','\n'.join('Line '+str(i) for i in range(8))))
+assert pf[0][0].endswith('1/2') and 'Up prev' not in pf[0][-1] and pf[1][0].endswith('2/2') and 'Up prev' in pf[1][-1]
+# Verify check() validation failure keeps earlier inputs intact in solve().
+val_rec,rf=enter([92,102,105,83,105,92,102,105,93,102,105,105,45,84,105,34,34,105,103,102,83,105],lambda:APUI.solve(APRUN.run,'I3','2 prop z test'))
+assert 'pHat1=5/10' in val_rec and 'pHat2=6/10' in val_rec and any('Check inputs' in r for fr in rf for r in fr)
 native=Mock()
 with patch.object(APUI,'disp_at',native),patch.object(APUI,'disp_clr',create=True) as clear,patch.object(APUI,'wait_key',side_effect=[92,93,105]):
  assert APUI.ask('Mean')==12

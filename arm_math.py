@@ -14,7 +14,7 @@ for df in [1,2,4,9,25,70]:
  for x in [0,.5,1,5,15,45,90,120]:emit(chi(x,df))
 for n in [1,5,10,100,1000]:
  for p in [0,.001,.1,.3,.5,.95,1]:
-  for k in [0,1,n//2,int(n*p),n-1,n]:
+  for k in sorted(set([0,1,n//2,int(n*p),n-1,n])):
    for value in binom(n,p,k):emit(value)
 print('DONE')
 """
@@ -27,7 +27,7 @@ for df in [1,2,4,9,25,70]:
  expected.extend(stats.chi2.sf([0,.5,1,5,15,45,90,120],df))
 for n in [1,5,10,100,1000]:
  for p in [0,.001,.1,.3,.5,.95,1]:
-  for k in [0,1,n//2,int(n*p),n-1,n]:
+  for k in sorted(set([0,1,n//2,int(n*p),n-1,n])):
    expected.extend([stats.binom.pmf(k,n,p),stats.binom.cdf(k,n,p),stats.binom.sf(k-1,n,p)])
 log=run(program)
 assert 'DONE' in log,log[-500:]

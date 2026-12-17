@@ -92,7 +92,7 @@ def diagnostic():
 
 def start():
  from APTOOLS import tools
- home=["Data & study design","Probability & RVs","Proportions & chi^2","Means & paired data","Regression","FRQ sentences","On formula sheet","Memorize & extras","Help / how to use","Quit"]
+ home=["Data & study design","Probability & RVs","Proportions, chi^2","Means & paired data","Regression","FRQ sentences","On formula sheet","Memorize & extras","Help / how to use","Quit"]
  tips=["One-variable data and collecting data. Explore distributions, sampling and experiments.","Probability, random variables and probability distributions. Includes normal, binomial and two-way tables.","Inference for categorical data. Choose proportions for a binary outcome or chi-square for a table.","Inference for quantitative data. Choose paired for repeated measurements, independent for separate groups.","Regression analysis. Use x to predict y and check the residuals.","Replace brackets with the population, variables, units and numbers from your problem.","Equations printed on pages 228 and 229 of the Fall 2026 course guide. ASCII uses ^ for powers and * for multiply.","Useful off-sheet rules and shortcuts. Some are optional extensions. Check what your teacher expects.","Up and Down move. Right or Enter selects. Left goes back. Press 2nd for help on the highlighted item. Type digits and confirm with Enter. DEL erases, CLEAR resets, Left goes back. Use commas or Down for lists. Write the context yourself and verify conditions.","Close AP Stats."]
  g=0
  while True:
@@ -137,7 +137,7 @@ equations={
 "I4":"CI=xbar +/- t*SE","I5":"t=(xbar-mu0)/SE",
 "I6":"CI=dbar +/- t*SE","I7":"t=(dbar-mu0)/SE",
 "I8":"CI=xbar1-xbar2 +/- t*SE","I9":"t=(xbar1-xbar2)/SE",
-"C0":"%=100*cell/total","C1":"chi^2=sum((O-E)^2/E)",
+"C0":"%=100*cell/total","C1":"chi^2=sum (O-E)^2/E",
 "N0":"n=(z*sigma/ME)^2","N1":"n=p*(1-p)*(z/ME)^2",
 "X0":"ME=(high-low)/2","X1":"beta=1-power","X2":"P=overlap/(b-a)",
 "X3":"Power=P(reject|p1)","X4":"gap=mean1-mean2","X5":"R^2=r*r",
@@ -146,6 +146,8 @@ equations={
 
 names={
 "Mean":"mu = mean","SD":"sigma = standard dev.",
+"Mean X":"mu X = mean X","SD X":"sigma X = SD X",
+"Mean Y":"mu Y = mean Y","SD Y":"sigma Y = SD Y",
 "Known mean":"mu = known mean","Known SD":"sigma = known SD",
 "Known x":"x = raw score","x":"x = raw score","z":"z = standard score",
 "Population p":"p = population rate","Population mean":"mu = population mean",
@@ -194,15 +196,17 @@ def field(code,label,answers):
    if code in ("I0","I1","I2","I3"):eq="phat=x/n"
  if label in ("x","Left area","Lower bound","Upper bound"):
   if code=="P6" and label=="x":name="t = test value"
+  if code=="P6" and label=="Left area":name="P(T <= cutoff)"
   if code.startswith("S") and label=="x":name="x = sample cutoff"
   if answers and answers[-1][1]==None:
    i=answers[-1][0]
    if code=="P6":eq="area=P(T<=t)" if i==0 else "area=P(T>=t)"
    if i==4:eq="cutoff=invT(area,df)" if code=="P6" else "x=mu+z*sigma"
   if label in ("Lower bound","Upper bound"):
-   eq="P(low<=X<=high)"
-   for v,raw in answers:
-    if raw==None and v==3:eq="1-P(low<=X<=high)"
+   v="T" if code=="P6" else "X"
+   eq="P(low<="+v+"<=high)"
+   for w,raw in answers:
+    if raw==None and w==3:eq="1-P(low<="+v+"<=high)"
  if code=="P10" and label=="z":eq="x=mu+z*sigma"
  if code=="P11":
   if label=="Known mean":eq="sigma=(x-mu)/z"

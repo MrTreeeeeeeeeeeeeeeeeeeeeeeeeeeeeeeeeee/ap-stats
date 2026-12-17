@@ -7,17 +7,18 @@ def area(mu,s,df=0):
  if i==4:
   p=ask("Left area","a")
   z=inv(p,df)
+  if df:return row("t*",z)
   return row("Std cutoff",z)+row("mu+cutoff*SD",mu+z*s)
  a=ask("x" if i<2 else "Lower bound")
  x=(a-mu)/s
- t=row("(x-mu)/SD",x)
+ t=row("t",x) if df else row("(x-mu)/SD",x)
  if i==0:p=sf(-x,df)
  elif i==1:p=sf(x,df)
  else:
   b=ask("Upper bound")
   check(b>=a,"Reversed limits")
   y=(b-mu)/s
-  t+=row("Upper std",y)
+  t+=row("Upper t" if df else "Upper std",y)
   if i==3:p=sf(-x,df)+sf(y,df)
   elif x>=0:p=sf(x,df)-sf(y,df)
   else:p=sf(-y,df)-sf(-x,df)
@@ -32,7 +33,7 @@ def sample(i):
    u=ask("Population p","p")
    a=u*(1-u)
    t+=row("np",n*u)+row("n(1-p)",n*(1-u))
-   if min(n*u,n*(1-u))<10:t+="STOP normal approximation. Small expected count.\n"
+   if min(n*u,n*(1-u))<10-1e-10:t+="STOP normal approximation. Small expected count.\n"
   else:
    u=ask("Population mean")
    a=ask("Population SD","s")**2
@@ -79,8 +80,12 @@ def prob(i):
   if j==2:c=a*b
   if j==3:c=0
   if j==4:c=a+b-ask("Union","p")
-  check(max(0,a+b-1)-1e-12<=c<=min(a,b)+1e-12,"Impossible overlap")
-  s=row("Both",c)+row("A or B=A+B-both",a+b-c)+row("Neither",1-a-b+c)+row("Only A",a-c)+row("Only B",b-c)+row("P(A)*P(B)",a*b)
+  lo=max(0,a+b-1)
+  hi=min(a,b)
+  check(lo-1e-12<=c<=hi+1e-12,"Impossible overlap")
+  c=min(hi,max(lo,c))
+  u=min(1,max(0,a+b-c))
+  s=row("Both",c)+row("A or B=A+B-both",u)+row("Neither",max(0,1-u))+row("Only A",max(0,a-c))+row("Only B",max(0,b-c))+row("P(A)*P(B)",a*b)
   if b:s+=row("P(A|B)=both/B",c/b)
   if a:s+=row("P(B|A)=both/A",c/a)
   return s+"Independent if product equals both."
@@ -119,9 +124,9 @@ def prob(i):
   n=ask("Total choices","n")
   k=ask("How many picked","c")
   check(k<=n and n<=150,"0<=k<=n<=150")
-  c=1.
-  for v in range(k):c=c*(n-v)/(v+1)
-  return row("n choose k",round(c))+"Order ignored, no repeats."
+  c=1
+  for v in range(min(k,n-k)):c=c*(n-v)//(v+1)
+  return row("n choose k",c)+"Order ignored, no repeats."
  if i==10:
   m=ask("Mean")
   s=ask("SD","s")

@@ -25,11 +25,11 @@ def solvers(g):
 
 def combine(code):
  # Separate draws, not two copies of the same observation.
- x=ask("mu X = mean X")
- a=ask("sigma X = SD X","","Nonnegative standard deviation of X.")
+ x=ask("Mean X")
+ a=ask("SD X","","Nonnegative standard deviation of X.")
  check(a>=0,"SD cannot be negative")
- y=ask("mu Y = mean Y")
- b=ask("sigma Y = SD Y","","Nonnegative standard deviation of Y.")
+ y=ask("Mean Y")
+ b=ask("SD Y","","Nonnegative standard deviation of Y.")
  check(b>=0,"SD cannot be negative")
  s="Independent X and Y\n"
  s+=row("Mean X+Y",x+y)+row("Mean X-Y",x-y)+row("Mean Y-X",y-x)

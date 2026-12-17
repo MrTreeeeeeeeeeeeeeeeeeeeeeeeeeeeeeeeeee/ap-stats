@@ -66,9 +66,9 @@ cards=[
 ),
 ('Normal Distribution',
 'A normal curve models continuous random variables as unimodal, bell-shaped,'
-' and symmetric with total area 1. Mean mu sets center and SD sigma sets spr'
-'ead: smaller sigma makes a taller, tighter peak; larger sigma makes a short'
-'er, wider curve. The standard normal distribution has mu = 0 and sigma = 1.'
+' and symmetric with total area 1. Center is set by mu and spread by sigma: '
+'smaller sigma makes a taller, tighter peak; larger sigma makes a shorter, w'
+'ider curve. The standard normal distribution has mu = 0 and sigma = 1.'
 ),
 ('Empirical Rule & Areas',
 'In a normal distribution, roughly 68%, 95%, and 99.7% of values fall within'

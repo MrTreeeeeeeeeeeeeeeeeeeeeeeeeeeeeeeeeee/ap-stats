@@ -1,19 +1,14 @@
 """Exercise midterm routes using the same solver inputs as the full course."""
 import io,contextlib
 from unittest.mock import patch
-from navigation import select,sequences,APTOOLS,APUI
+from navigation import select,solver_inputs,APTOOLS,APUI
 startup=io.StringIO()
 with patch('builtins.input',side_effect=['a']),contextlib.redirect_stdout(startup):
  exec('from MIDTERM import *',{})
 assert 'AP STATS MIDTERM' in startup.getvalue() and '1A Data & graphs' in startup.getvalue()
 import MIDTERM as m
 routes=[]
-full=[t for group in APTOOLS.tools for t in group]
-inputs={}
-for (_,_,code),path in zip(full,sequences[-len(full):]):
- # Skip the three menu selections (unit, solve, tool).
- for _ in range(3):path=path[path.index('')+1:]
- inputs[code]=path
+inputs=solver_inputs()
 def visit(path,expected):
  buf=io.StringIO()
  with patch('builtins.input',side_effect=path),contextlib.redirect_stdout(buf):
@@ -27,7 +22,7 @@ for g in range(8):
  if g<5:
   assert len(m.solvers(g))==len(m.codes[g].split())
   for i,(title,tip,code) in enumerate(m.solvers(g)):
-   visit(select(g)+select(0)+select(i)+inputs[code],'Up prev')
+   visit(select(g)+select(0)+select(i)+inputs[code],APUI.notation(title)[:18])
 visit(select(8)+['a','a'],'25 MCQs')
 visit(select(9)+['a','a'],'Math notation')
 visit(select(10),'Quit')

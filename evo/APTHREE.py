@@ -49,11 +49,11 @@ cards=[
 ' large p-value shows lack of evidence for Ha, never proof that H0 is true.'
 ),
 ('Test Decisions & Alpha',
-'Significance level alpha is the predetermined chance of rejecting a true H0'
-'. Explicitly compare p-value to alpha: if p-value <= alpha, reject H0 (conv'
-'incing evidence for Ha); if p-value > alpha, fail to reject H0 (not convinc'
-'ing evidence for Ha). Write conclusions in context using non-definitive lan'
-'guage.'
+'The threshold alpha is the predetermined chance of rejecting a true H0. Exp'
+'licitly compare p-value to alpha: if p-value <= alpha, reject H0 (convincin'
+'g evidence for Ha); if p-value > alpha, fail to reject H0 (not convincing e'
+'vidence for Ha). Write conclusions in context using non-definitive language'
+'.'
 ),
 ('Type I & Type II Errors',
 'A Type I error rejects a true H0 (false alarm), with probability alpha. A T'

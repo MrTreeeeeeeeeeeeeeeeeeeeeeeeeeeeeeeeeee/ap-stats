@@ -26,18 +26,18 @@ Extract the archive into a regular folder before transferring or running anythin
 3. Transfer **all 19** `.py` files inside `evo/` **unchanged**. Do not rename or skip any file, because the modules import each other by exact filename.
 4. Open the Python app and run `APSTATS` for the full course or `MIDTERM` for semester review.
 
-### Single-file update for `MIDTERM.py`
+### Updating an existing install
 
-If you installed the previous release, replace `APUI.py` and `APRUN.py` for both launchers. These files fix the claim-direction menu and lower self-check memory use. Also transfer `MIDTERM.py` if it is missing or returns immediately to the shell. Exit and reopen the Python app after transfer. For older or incomplete installations, transfer all 19 files.
+If you already installed an earlier build, replace the changed `.py` files from `evo/`—or transfer all 19 `.py` files to stay completely in sync—then exit and reopen the Python app.
 
-### If running `MIDTERM` drops straight back to `>>>`
+### If running `APSTATS` or `MIDTERM` drops straight back to `>>>`
 
-The TI-84 Evo launches scripts by running `from MIDTERM import *`. The current `MIDTERM.py` calls `start()` at import time so the menu opens right away instead of returning straight to `>>>`.
+The TI-84 Evo launches scripts by running `from APSTATS import *` or `from MIDTERM import *`. Both launchers call `start()` at import time so the menu opens right away.
 
-If `MIDTERM` still drops you to `>>>` (either from an earlier copy, or from running it twice in the same Python shell session where Python caches imported modules), do one of two things:
+If either program drops straight to `>>>` (from an older copy, or from running it a second time in the same Python shell session where Python caches imported modules), do one of two things:
 
 - Type `start()` at `>>>` to open the menu immediately.
-- Or replace `evo/MIDTERM.py` with the current file, then exit and reopen the Python app so the calculator clears the cached module.
+- Or exit and reopen the Python app so the calculator clears the cached module (and make sure your `evo/` files are up to date).
 
 ## Try It on Your Computer
 
@@ -50,7 +50,7 @@ Both `APSTATS` and `MIDTERM` open straight to their main menu. Screens use up to
 
 **Moving through menus and results:**
 
-- **Up / Down** moves the highlight or pages through a result.
+- **Up / Down** moves the highlight or pages through a result. Multi-page result screens show a page counter (`1/4`) in the title bar.
 - **Right / Enter** opens the highlighted item, advances to the next page, or closes the last page.
 - **Left** (or **CLEAR** on menus) goes back one screen.
 - **2nd** opens help for whatever is highlighted.
@@ -59,14 +59,14 @@ Both `APSTATS` and `MIDTERM` open straight to their main menu. Screens use up to
 **Entering numbers and lists:**
 
 - Type digits, `.`, and `(-)` for negative values, then press **Enter** or **Right**. Use decimals for rates and levels (`.95` for 95%, `.05` for 5%).
-- **DEL** erases one character (or clears a selected list name). **CLEAR** empties the field. **Left** goes back to edit your previous input, or exits the solver from step 1.
+- **DEL** erases one character (or clears a selected list name). **CLEAR** empties the field. **Left** goes back to edit your previous input, or exits the solver from step 1. If a cross-field check fails (such as `x > n` or a negative SD), your earlier inputs stay intact so you can fix the entry without starting over.
 - **2nd** opens help for that prompt; **Left** closes help without wiping your entry.
 - For list prompts, type comma-separated values or press **Down** to pick `L1`–`L6`.
 - **Desktop terminal:** enter values directly, type `?` for help, or press Enter on a blank line to go back.
 
 **Native Greek notation:**
 
-Greek symbols (`μ`, `σ`, `α`, `β`, `χ^2`) are on by default whenever the Python build supports them. If a build does not support Unicode Greek, the app automatically falls back to plain words (`mean`, `SD`, `level`, `Type II risk`, `chi-square`). Sample statistics always stay `xbar`, `s`, and `phat`/`pHat`.
+Greek symbols (`μ`, `σ`, `α`, `β`, `χ^2`) are on by default whenever the Python build supports them. If a build does not support Unicode Greek, the app automatically falls back to plain words (`mean`, `SD`, `sig level`, `Type II risk`, `chi-square`). Sample statistics always stay `xbar`, `s`, and `phat`/`pHat`.
 
 To switch to plain words for the current session:
 
@@ -115,7 +115,7 @@ Each unit also includes **By course topic**. Pick the topic number from your cla
 
 - **Data & study design** (`Solve / show work`, `Concepts & conditions`, `By course topic`): one-variable stats (center, spread, five-number summary, IQR outlier fences, whiskers), frequency tables, percentile rank, unit changes (`Y = a + bX`), category percentages and pie angles, ASCII histogram, dot plot, modified boxplot, stem-and-leaf plot, random selection/assignment, two-sample comparison, and missing value from a mean.
 - **Probability & RVs**: normal/inverse normal, z-score/raw value conversion, missing normal input (recover `μ` or `σ`), binomial probabilities, discrete random variable mean/SD, discrete event area, two-way table percentages, general probability rules (`and` / `or` / `given`), tree/Bayes reversal, at-least-one probabilities, binomial simulation, randomization test for difference of means, combinations (`nCr`), and uniform area (optional).
-- **Proportions & `χ^2`**: 1-prop and 2-prop z intervals and tests, chi-square tests of independence and homogeneity, sampling distributions for `p-hat` and `p1 - p2`, minimum `n` for a proportion, CI midpoint/margin, checking a CI claim, power-to-beta conversion, numeric power for one proportion, and chi-square right-tail area.
+- **Proportions, `χ^2`**: 1-prop and 2-prop z intervals and tests, chi-square tests of independence and homogeneity, sampling distributions for `p-hat` and `p1 - p2`, minimum `n` for a proportion, CI midpoint/margin, checking a CI claim, power-to-beta conversion, numeric power for one proportion, and chi-square right-tail area.
 - **Means & paired data**: 1-mean, paired, and 2-mean (Welch) t intervals and tests from summaries or raw data, sampling distributions for `x-bar` and difference of means, t areas and critical values, CI midpoint/margin, checking a CI claim, and planning `n` for a mean (optional).
 - **Regression**: LSRL fit from paired data or summary stats (`r`, means, SDs), predicted `y`, residuals, explained variation (`r^2`), and ASCII scatterplots and residual plots.
 - **FRQ sentences:** fill-in-the-blank templates where you plug in the problem's population, variables, units, and numbers.
@@ -131,7 +131,7 @@ Each unit also includes **By course topic**. Pick the topic number from your cla
 
 Test `H0: p = 0.5` against `Ha: p > 0.5` at `α = 0.05` with `x = 55` successes in `n = 100` trials:
 
-1. From `APSTATS`, open **Proportions & χ^2** → **Solve / show work** → **1 prop z test**.
+1. From `APSTATS`, open **Proportions, χ^2** → **Solve / show work** → **1 prop z test**.
 2. Enter each prompt in order:
    - `n = sample size`: `100`
    - `x = success count`: `55`
@@ -178,7 +178,7 @@ The full-course menu, blue selection bar and Greek letters have worked on a phys
 - **CPython:** automated comparisons against SciPy for distributions, intervals, tests, and regression; menu navigation, input validation, 24-character wrapping, native text/keypad mocks, Greek/plain switching, all **291 full-course routes**, and all **171 midterm routes** (including `from MIDTERM import *` startup and `Add / subtract RVs`).
 - **WebAssembly MicroPython:** module loading and solver runs on the WebAssembly port (its heap can grow past the initial size, so it does not enforce a strict ceiling).
 - **32-bit MicroPython 1.13 (Windows):** replayed all **291 full-course routes** from the extracted ZIP in one process with a fixed 190 KiB heap.
-- **ARM Cortex-M33 emulation (Unicorn + MicroPython 1.13):** double precision with a 190 KiB heap, loading all **19 Python files** directly from `APSTATS-Evo.zip`. Replayed all **291 full-course routes** (`APSTATS`) and all **171 midterm routes** (`MIDTERM`, including `from MIDTERM import *` startup), reproduced the 1-proportion z-test keypad replay, and checked **830 distribution values** against SciPy. This build exposed randomness via `urandom.getrandbits`, which the code supports. It runs over an emulated serial port, not TI firmware.
+- **ARM Cortex-M33 emulation (Unicorn + MicroPython 1.13):** double precision with a 190 KiB heap, loading all **19 Python files** directly from `APSTATS-Evo.zip`. Replayed all **291 full-course routes** (`APSTATS`) and all **171 midterm routes** (`MIDTERM`, including `from MIDTERM import *` startup), reproduced the 1-proportion z-test keypad replay, and checked **683 distribution values** against SciPy. This build exposed randomness via `urandom.getrandbits`, which the code supports. It runs over an emulated serial port, not TI firmware.
 
 ## Sources
 

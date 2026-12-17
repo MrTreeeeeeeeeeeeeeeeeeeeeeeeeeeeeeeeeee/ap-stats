@@ -83,7 +83,7 @@ def notation(s):
  if greek:
   replacements=symbols
  else:
-  replacements=("mean","SD","level","Type II risk","chi-square")
+  replacements=("mean","SD","sig level","Type II risk","chi-square")
  for term,value in zip(("mu","sigma","alpha","beta","chi^2"),replacements):
   if term not in s:continue
   start=0
@@ -105,7 +105,7 @@ def symbol_menu():
   return
  choice=menu("Math notation",["Use words","Use Greek letters"],
   ["Mean and standard deviation. SD in equations.","Greek symbols are the default. Changes last until exit."],
-  int(greek),[["Mean   SD   level"],["   ".join(symbols)]])
+  int(greek),[["Mean  SD  sig level"],["   ".join(symbols)]])
  if choice>=0:greek=choice==1
 
 def wrap(s):
@@ -122,11 +122,14 @@ def wrap(s):
 
 def show(title,s):
  lines=wrap(s)
+ pages=(len(lines)+4)//5
  i=0
  while True:
   last=i+5>=len(lines)
-  footer="Up prev  < Back  > Done" if last else "Up prev  < Back  > Next"
-  screen([notation(title)[:24]]+lines[i:i+5]+[footer],True)
+  pos=" "+str(i//5+1)+"/"+str(pages) if pages>1 else ""
+  head=notation(title)[:24-len(pos)]+pos
+  footer=("Up prev  " if i else "")+"< Back  > "+("Done" if last else "Next")
+  screen([head]+lines[i:i+5]+[footer],True)
   k=key()
   if k=="a" or (k=="d" and last):return
   if k=="w":i=max(0,i-5)
@@ -189,6 +192,10 @@ def solve(fn,code,title):
    except Previous:
     if step==0:raise Cancel()
     del history[step:]
+   except (ValueError,ZeroDivisionError,OverflowError) as e:
+    if not history:raise
+    del history[step:]
+    show("Check inputs",str(e)+"\nEdit the last entry or press Left to revise earlier ones.")
  finally:
   del history[:]
   step=0
@@ -237,9 +244,10 @@ def choose(title,items,h=None):
   items=["Find z from x","Find x from z"]
   notes=[[eq,"x = raw score","z = standard score"] for eq in ("z=(x-mu)/sigma","x=mu+z*sigma")]
  elif title=="Find area":
-  title=["P(X <= x)","P(X >= x)","P(low<X<high)","1-P(low<X<high)","Given P(X <= x)"]
+  v,u=("T","t") if active=="P6" else ("X","x")
+  title=["P("+v+" <= "+u+")","P("+v+" >= "+u+")","P(low<"+v+"<high)","1-P(low<"+v+"<high)","Given P("+v+" <= "+u+")"]
   items=["Below cutoff","Above cutoff","Between cutoffs","Outside cutoffs","Cutoff from area"]
-  h=["P(X <= x), x = cutoff","P(X >= x), x = cutoff","P(low <= X <= high)","1-P(low <= X <= high)",h[4]]
+  h=["P("+v+" <= "+u+"), "+u+" = cutoff","P("+v+" >= "+u+"), "+u+" = cutoff","P(low <= "+v+" <= high)","1-P(low <= "+v+" <= high)",h[4]]
  elif title=="Unknown":
   items=["Find mean","Find standard deviation"]
   notes=[["mu=x-z*sigma"],["sigma=(x-mu)/z"]]
@@ -310,7 +318,7 @@ def ask(label,kind="",hint=""):
  name,eq=field(active,label,history)
  eq=notation(eq)
  if not greek:
-  plain={"Mean":"Mean","SD":"Standard deviation","Known mean":"Known mean","Known SD":"Known standard deviation","Planning SD":"Estimated SD","Population SD":"Population SD","Population mean":"Population mean","Alpha":"Significance level","Alpha e.g. .05":"Significance level"}
+  plain={"Mean":"Mean","SD":"Standard deviation","Known mean":"Known mean","Known SD":"Known standard deviation","Planning SD":"Estimated SD","Population SD":"Population SD","Population mean":"Population mean","Alpha":"Significance level","Alpha e.g. .05":"Significance level","Mean X":"Mean of X","SD X":"SD of X","Mean Y":"Mean of Y","SD Y":"SD of Y"}
   if name.startswith("mu0 ="):name="Claimed mean"
   elif name.startswith("mu1 =") or name.startswith("mu2 ="):name="Population mean "+name[2]
   elif name.startswith("sigma1 =") or name.startswith("sigma2 ="):name="Population SD "+name[5]
@@ -338,7 +346,9 @@ def ask(label,kind="",hint=""):
    if k==45:s=""
    elif k==23:s=s[:-1] if not s.startswith("L") else ""
    elif k==21:
-    show(name,eq+"\n"+(hint or tip)+"\n"+tips[kind]+"\nUse (-) for negatives. DEL erases one digit. CLEAR empties the field. Left edits the previous answer. ENTER accepts.")
+    lead=hint or tip
+    parts=[x for x in (eq,lead,tips[kind] if lead!=tips[kind] else "") if x]
+    show(name,"\n".join(parts)+"\nUse (-) for negatives. DEL erases one digit. CLEAR empties the field. Left edits the previous answer. ENTER accepts.")
    elif k==34 and kind=="v":
     i=menu("Read list",["L1","L2","L3","L4","L5","L6"])
     if i>=0:s="L"+str(i+1)
@@ -376,7 +386,8 @@ def vec(name):
  return ask(name,"v","Commas or L1 to L6 on TI. Keep pairs aligned.")
 
 def fmt(x):
- return "{:.7g}".format(x)
+ if type(x)==int and abs(x)<10**12:return str(x)
+ return "{:.7g}".format(float(x))
 
 def row(name,x):
  return name+" = "+fmt(x)+"\n"

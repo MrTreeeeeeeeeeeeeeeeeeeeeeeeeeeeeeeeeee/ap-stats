@@ -14,8 +14,8 @@ S|1-Prop Std Error|SE_(p_hat)=sqrt(p_hat*(1-p_hat)/n). p_hat=sample prop, n=samp
 S|2-Prop Mean & SD|mu_(p_hat1-p_hat2)=p1-p2; sigma=sqrt(p1*(1-p1)/n1+p2*(1-p2)/n2). p1,p2=pop props, n1,n2=sizes. Use for sampling dist of difference between two independent sample props.
 S|2-Prop Unpooled SE|SE_(p_hat1-p_hat2)=sqrt(p_hat1*(1-p_hat1)/n1+p_hat2*(1-p_hat2)/n2). p_hat1,p_hat2=sample props, n1,n2=sizes. Use for 2-prop z-interval when p1=p2 is not assumed.
 S|2-Prop Pooled SE|SE=sqrt(p_hat_c*(1-p_hat_c))*sqrt(1/n1+1/n2), p_hat_c=(n1*p_hat1+n2*p_hat2)/(n1+n2). n1,n2=sizes, p_hat1,p_hat2=sample props, p_hat_c=pooled prop. Use in 2-prop z-test when H0 assumes p1=p2.
-S|1-Mean Mean & SD|mu_xbar=mu; sigma_xbar=sigma/sqrt(n). mu=pop mean, sigma=pop SD, n=sample size. Use for sampling dist of xbar when pop SD sigma is known and 10% condition holds.
-S|1-Mean Std Error|SE_xbar=s/sqrt(n). s=sample SD, n=sample size. Use for 1-sample t-interval and 1-sample t-test for a mean (or paired mean) when pop SD sigma is unknown.
+S|1-Mean Mean & SD|mu_xbar=mu; sigma_xbar=sigma/sqrt(n). mu=pop mean, sigma=pop SD, n=sample size. Use for sampling dist of xbar when population sigma is known and 10% condition holds.
+S|1-Mean Std Error|SE_xbar=s/sqrt(n). s=sample SD, n=sample size. Use for 1-sample t-interval and 1-sample t-test for a mean (or paired mean) when population sigma is unknown.
 S|2-Mean Mean & SD|mu_(xbar1-xbar2)=mu1-mu2; sigma=sqrt(sigma1^2/n1+sigma2^2/n2). mu1,mu2=pop means, sigma1,sigma2=pop SDs, n1,n2=sizes. Use for sampling dist of diff of two indep means.
 S|2-Mean Std Error|SE_(xbar1-xbar2)=sqrt(s1^2/n1+s2^2/n2). s1,s2=sample SDs, n1,n2=sizes. Use for 2-sample t-interval and 2-sample t-test comparing two independent group means.
 M|Range & IQR|Range=max-min; IQR=Q3-Q1. Q1=25th pct, Q3=75th pct. Use IQR as resistant spread for skewed data or boxplots; range is sensitive to outliers.

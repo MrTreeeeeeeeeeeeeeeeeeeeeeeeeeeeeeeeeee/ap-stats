@@ -16,23 +16,35 @@ def readkey(prompt):
 builtins.input=readkey
 import APSTATS
 """
-driver="""import builtins,sys,gc
+driver="""import builtins,sys,gc,uctypes
 print(sys.implementation)
-keys=iter(['2','2','','','2','','100','55','.5','2','','.05','','','','0','0','0','0'])
+keys=iter(['s','s','','','s','','100','55','.5','s','','.05','','','','','a','a','a','a'])
 builtins.input=lambda prompt:next(keys)
 import APSTATS,APRUN
 msg=APRUN.diagnostic()
 print(msg)
 assert msg.startswith('PASS')
+import APUI
+codes=iter([92,102,92,105,24,23,102,105,83,83,105,103,83,105,34,105,103,102,83,105])
+APUI.wait_key=lambda:next(codes)
+answer=APUI.solve(APRUN.run,'I1','1 prop z test')
+assert '0.1586553' in answer
+APUI.wait_key=None
+print('ARM keypad replay passed')
 printer=print
 def display(*args):
  if args and args[0] in ('Missing module','Memory','Check inputs','List unavailable'):
   raise ValueError(args[0])
 builtins.print=display
 count=0
+gc.collect()
 low=gc.mem_free()
-import PATHS
-for line in PATHS.paths:
+addr=0x200e0000
+while True:
+ size=uctypes.bytes_at(addr,1)[0]
+ if not size:break
+ line=uctypes.bytes_at(addr+1,size).decode()
+ addr+=size+1
  keys=iter(line.split('|'))
  APRUN.start()
  count+=1
@@ -54,9 +66,10 @@ def run(driver,live=False):
   files={Path(p).name:z.read(p) for p in z.namelist() if p.startswith('evo/') and p.endswith('.py')}
  assert len(files)==18
  files['DRIVER.py']=driver.encode()
- if 'import PATHS' in driver:
+ if 'addr=0x200e0000' in driver:
   from navigation import sequences
-  files['PATHS.py']=('paths='+repr(['|'.join(seq) for seq in sequences])).encode()
+  paths=['|'.join(seq).encode() for seq in sequences]
+  cpu.mem_write(0x200e0000,b''.join(bytes([len(x)])+x for x in paths)+b'\0')
  cpu.mem_write(0x20000000,b''.join(k.encode()+b'\0'+v+b'\0' for k,v in files.items())+b'\0')
  out=bytearray()
  def uart(cpu,access,addr,size,value,data):
@@ -64,7 +77,7 @@ def run(driver,live=False):
   elif value==30:
    while True:
     try:line=input('> ').encode('ascii')
-    except EOFError:line=b'0'
+    except EOFError:line=b'a'
     except UnicodeError:continue
     if len(line)<=255:break
     print('Limit 255 characters.')
@@ -82,11 +95,12 @@ def run(driver,live=False):
  return out.decode('ascii','replace')
 if __name__=='__main__':
  if '--play' in sys.argv:
-  print('APSTATS / Cortex-M33 simulation / number controls')
+  print('APSTATS / Cortex-M33 simulation / W/S move, A back, D select, H help')
   run(interactive,True)
   sys.exit()
  log=run(driver)
  (root/'ARM-run.txt').write_text(log,encoding='ascii')
  print(log[-140:])
  assert 'ARM PASS 291' in log and '0.1586553' in log
+
 

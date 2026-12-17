@@ -24,27 +24,29 @@ Unzip the archive to a regular folder before transferring or running files:
 - **Windows (Python 3 installed):** Double-click `Try-APStats.cmd` inside the unzipped folder.
 - **macOS / Linux / terminal:** Run `python3 evo/APSTATS.py` from the unzipped folder.
 
-The desktop version automatically uses number menus since `ti_system` is only present on the calculator.
-
 ## Controls
 
-When `APSTATS` detects TI keypad and display functions, it offers two control modes. Otherwise it opens number menus automatically.
+APSTATS opens directly to the unit menu. Screens use up to seven rows. Menus use native text with a blue highlight. Only changed rows are rewritten. Number entry uses the same display and shows the solver, step, requested value and current input.
 
-1. **Set up arrow keys (`1`)** — Prompts you to press five distinct keys: `Up`, `Down`, `Enter`, `Left` (back), and `Help` (any spare key you choose). Pressing a duplicate key cancels key setup and falls back to number menus.
-2. **Number menus (`2`)** — Type a key number and press `Enter`:
-   - `8` — Up / previous page
-   - `2` — Down / next page
-   - `6` — Next menu page
-   - `4` — Help for the highlighted item
-   - `0` — Back / cancel
-   - Blank `Enter` — Select / advance / finish
+- Up and Down move the highlight or page through a result.
+- Right or Enter opens the selection or advances a page.
+- Left returns to the previous menu.
+- 2nd opens help for the highlighted item.
+- In the desktop terminal, type W, S, A, D or H followed by Enter for Up, Down, Left, Right or Help. Enter alone selects.
+
+For an existing installation from the previous release, replace APUI.py and APRUN.py together. Exit Python before transferring, then reopen it and run APSTATS.
+
+The default display uses Mean and Standard deviation, shortened to SD in equations. Open **Help / how to use → Math notation** to preview μ, σ, α and β. If you see four clear symbols, select **Use Greek letters** for this session. Otherwise select **Use words**. Both use native text. Sample statistics still use xbar and s.
+
+For z-scores, choose **Find z from x** when you have a raw score. Choose **Find x from z** when you have a standard score. With μ = 100 and σ = 15, x = 130 corresponds to z = 2.
 
 **Entering values:**
 
-- Type probabilities, confidence levels, and `alpha` as decimals (for example, `.95` or `.05`).
-- Separate lists of numbers with commas (for example, `12, 15, 19, 21`).
-- Type `?` and press `Enter` at any input prompt for a short explanation.
-- Leave an input prompt blank and press `Enter` to cancel and return to the menu.
+- Type digits, the decimal point and the negative sign as needed. Confirm with Enter or Right. Use .95 for 95% and .05 for 5%.
+- DEL removes the last character. CLEAR empties the field. Left reopens the previous answer or exits at the first step.
+- Press 2nd for help. Left closes help without changing your entry.
+- Separate list values with commas or press Down to choose L1 through L6.
+- On desktop, use ? for help and a blank line to go back.
 
 ## Browse by topic
 
@@ -54,11 +56,11 @@ Each unit includes **By course topic**. Select the number from your class materi
 
 The five units include 56 distinct tools and 72 study cards. The reference menus hold 48 FRQ templates, 20 formula-sheet cards and 38 off-sheet cards. Two tools appear in both inference units.
 
-- **1 Data & study design** (`Solve / show work` + `Concepts & conditions`): one-variable stats (center, spread, five-number summary, IQR outlier fences, whiskers), frequency tables, percentile rank, linear unit changes (`Y = a + bX`), category percentages and pie angles, ASCII histogram and dot plot, random selection/assignment, two-sample comparison, and missing value from a mean.
-- **2 Probability & RVs** (`Solve / show work` + `Concepts & conditions`): normal/inverse normal, z-score/raw value conversion, binomial probabilities, discrete random variable mean and SD, two-way table percentages, general probability rules (`and` / `or` / `given`), tree/Bayes reversal, at-least-one probabilities, binomial simulation, randomization test for difference of means, combinations (`nCr`), and uniform area (optional).
-- **3 Proportions & chi^2** (`Solve / show work` + `Concepts & conditions`): 1-prop and 2-prop z intervals and tests, chi-square tests of independence and homogeneity, sampling distributions for `p-hat` and `p1 - p2`, minimum `n` for a proportion, midpoint/margin from a CI, power-to-beta conversion, power for one proportion, and chi-square right-tail area.
-- **4 Means & paired data** (`Solve / show work` + `Concepts & conditions`): 1-mean, paired, and 2-mean (Welch) t intervals and tests from summaries or raw data, sampling distributions for `x-bar` and difference of means, t areas and critical values, midpoint/margin from a CI, and planning `n` for a mean (optional).
-- **5 Regression** (`Solve / show work` + `Concepts & conditions`): LSRL fit from paired data or summary stats (`r`, means, SDs), predicted `y`, residuals, explained variation (`r^2`), and ASCII scatterplots and residual plots.
+- **Data & study design** (`Solve / show work` + `Concepts & conditions`): one-variable stats (center, spread, five-number summary, IQR outlier fences, whiskers), frequency tables, percentile rank, linear unit changes (`Y = a + bX`), category percentages and pie angles, ASCII histogram and dot plot, random selection/assignment, two-sample comparison, and missing value from a mean.
+- **Probability & RVs** (`Solve / show work` + `Concepts & conditions`): normal/inverse normal, z-score/raw value conversion, binomial probabilities, discrete random variable mean and SD, two-way table percentages, general probability rules (`and` / `or` / `given`), tree/Bayes reversal, at-least-one probabilities, binomial simulation, randomization test for difference of means, combinations (`nCr`), and uniform area (optional).
+- **Proportions & chi^2** (`Solve / show work` + `Concepts & conditions`): 1-prop and 2-prop z intervals and tests, chi-square tests of independence and homogeneity, sampling distributions for `p-hat` and `p1 - p2`, minimum `n` for a proportion, midpoint/margin from a CI, power-to-beta conversion, power for one proportion, and chi-square right-tail area.
+- **Means & paired data** (`Solve / show work` + `Concepts & conditions`): 1-mean, paired, and 2-mean (Welch) t intervals and tests from summaries or raw data, sampling distributions for `x-bar` and difference of means, t areas and critical values, midpoint/margin from a CI, and planning `n` for a mean (optional).
+- **Regression** (`Solve / show work` + `Concepts & conditions`): LSRL fit from paired data or summary stats (`r`, means, SDs), predicted `y`, residuals, explained variation (`r^2`), and ASCII scatterplots and residual plots.
 - **FRQ sentences**: fill-in-the-blank response frames where you substitute the problem's population, variables, units, and numbers.
 - **On formula sheet**: the equations printed on pages 228–229 of the Fall 2026 AP Statistics Course and Exam Description (shown in ASCII math notation).
 - **Memorize & extras**: formulas, conditions, and shortcuts not printed on the formula sheet.
@@ -74,12 +76,12 @@ The app separates required AP Statistics content from extra tools and off-sheet 
 
 Suppose you test `H0: p = 0.5` against `Ha: p > 0.5` at `alpha = 0.05` with `x = 55` successes in `n = 100` trials.
 
-1. From the home menu, open **3 Proportions & chi^2** -> **Solve / show work** -> **1 prop z test**.
+1. From the home menu, open **Proportions & chi^2** -> **Solve / show work** -> **1 prop z test**.
 2. Enter the prompts in order:
    - `Sample size n`: `100`
    - `Successes x`: `55`
    - `Null value`: `.5`
-   - `Alternative`: select **Greater than**
+   - `Alternative`: select **Higher**
    - `Alpha e.g. .05`: `.05`
 3. Page through the output:
    - Sample proportion: `pHat = 55/100 = 0.55`
@@ -97,7 +99,7 @@ The sketches use a small text grid. Close points and boxplot markers may overlap
 
 ## Screen captures
 
-These captures show the running desktop simulation. Calculator font and spacing may vary.
+These previews use desktop output styled to approximate the native calculator display. Calculator font and spacing may vary.
 
 ![Main menu](screens/home.png) ![Topic index](screens/topics.png)
 ![Work](screens/work.png) ![Scatterplot](screens/plot.png)
@@ -110,7 +112,7 @@ You only transfer the 18 Python files in `evo/`. No pip packages or separate lib
 
 Open **Help / how to use → Calculator self-check** to load the modules and check sample normal, t, chi-square, binomial and regression results, plus the random generator. This also reports whether the optional TI functions are present. It does not change your lists. A pass cannot verify the physical keys or read access to a particular list.
 
-If a list cannot be read, enter comma-separated values. If a key function fails, use the number controls. Keep data lists short if memory is low. The self-check loads every section at once, so restarting the app before a large calculation can help.
+If a list cannot be read, enter comma-separated values. Keep data lists short if memory is low. The self-check loads every section at once, so restarting the app before a large calculation can help.
 
 ## Current Testing Status
 
@@ -121,7 +123,7 @@ Only simulated checks have been run so far:
 - **32-bit MicroPython 1.13 for Windows:** replayed 291 menu paths from the extracted ZIP in a single process with a fixed 190 KiB heap. This is a compatibility test on a separate interpreter build. TI firmware may use different settings.
 - **ARM processor emulation:** Unicorn ran a Cortex-M33 build of MicroPython 1.13 with double precision and a 190 KiB heap. The test loaded all 18 Python files from the ZIP, exercised 291 menu paths and checked 830 distribution results against SciPy. A separate keyboard replay reproduced the worked example. This build exposed the random generator as `urandom.getrandbits`, which the program now supports. The test supplied text input and captured output over an emulated serial port. It did not run TI firmware.
 
-**Not yet verified on physical hardware:** transferring files through Evo Connect, actual on-device memory behavior during long sessions, and real `ti_system` key codes (`wait_key` / `disp_clr`) on a TI-84 Evo. If arrow-key setup behaves unexpectedly on your calculator, restart `APSTATS` and choose `2 Number menus`. If you hit a memory error on hardware, restart `APSTATS` and open the section you need directly.
+The updated keypad and native text controls were tested with simulated TI calls. Their behavior on the physical Evo still needs confirmation.
 
 ## Sources
 

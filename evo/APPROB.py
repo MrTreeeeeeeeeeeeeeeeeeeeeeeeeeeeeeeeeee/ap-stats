@@ -125,8 +125,11 @@ def prob(i):
  if i==10:
   m=ask("Mean")
   s=ask("SD","s")
-  if choose("Convert",["x to z","z to x"]):return row("x=mean+z*SD",m+s*ask("z"))
-  return row("z=(x-mean)/SD",(ask("x")-m)/s)
+  if choose("Convert",["x to z","z to x"]):
+   z=ask("z")
+   return "x=mu+z*sigma\n"+fmt(m)+"+("+fmt(z)+")*"+fmt(s)+"\n"+row("x (raw score)",m+s*z)
+  x=ask("x")
+  return "z=(x-mu)/sigma\n("+fmt(x)+"-("+fmt(m)+"))/"+fmt(s)+"\n"+row("z (standard score)",(x-m)/s)
  if i==11:
   x=ask("Known x")
   p=ask("Area left of x","a")

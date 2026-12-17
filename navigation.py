@@ -5,11 +5,11 @@ import APUI,APRUN,APINDEX,APTOOLS
 from cases import cases
 sequences=[]
 def select(i):
- return ['2']*i+['']
+ return ['s']*i+['']
 def check(route,expect):
- sequences.append(route+['0']*7)
+ sequences.append(route+['a']*7)
  stream=io.StringIO()
- with patch('builtins.input',side_effect=route+['0']*7),contextlib.redirect_stdout(stream):
+ with patch('builtins.input',side_effect=route+['a']*7),contextlib.redirect_stdout(stream):
   APRUN.start()
  s=stream.getvalue()
  assert expect in s and 'Check inputs' not in s and 'Missing module' not in s,(route,expect,s[-500:])
@@ -32,13 +32,13 @@ def replay(g,i,code):
   if waiting:return waiting.pop(0)
   page=buf.getvalue().split('\n\n\n\n')[-1]
   if 'Blank back' in page:return next(args)
-  if '4Help' in page:
+  if '2nd Help' in page:
    waiting.extend(select(int(next(args))))
    return waiting.pop(0)
-  assert 'Check inputs' not in page and APTOOLS.tools[g][i][0] in page,(code,page)
+  assert 'Check inputs' not in page and APUI.notation(APTOOLS.tools[g][i][0]) in page,(code,page)
   assert next(args,None)==None,code
-  waiting.extend(['0']*5)
-  return '0'
+  waiting.extend(['a']*5)
+  return 'a'
  recorded=[]
  def record(prompt):
   value=answer(prompt)

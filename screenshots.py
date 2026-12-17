@@ -2,20 +2,20 @@ import os,sys,html,subprocess
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 def capture(keys):
- output=subprocess.run([sys.executable,'evo/APSTATS.py'],input='\n'.join(keys+['0']*7)+'\n',capture_output=True,text=True,check=True).stdout
- return [p.rstrip() for p in output.split('\n\n\n\n') if p.strip()]
+ output=subprocess.run([sys.executable,'evo/APSTATS.py'],input='\n'.join(keys+['a']*7)+'\n',capture_output=True,text=True,check=True).stdout
+ return [p.strip() for p in output.split('\n\n\n\n') if p.strip()]
 def frame(keys,i):
  return capture(keys)[i]
-test=capture(['2','2','','','2','','100','55','.5','2','','.05','','',''])
+test=capture(['s','s','','','s','','100','55','.5','s','','.05','','','','',''])
 pairs={
  'home':frame([],0),
- 'topics':frame(['2','2','','2','2',''],6),
- 'help':frame(['2','2','','','2','4'],6),
+ 'topics':frame(['s','s','','s','s',''],6),
+ 'help':frame(['s','s','','','s','h'],6),
  'work':next(p for p in test if 'z=(0.55' in p),
- 'test':next(p for p in test if '0.1586553' in p),
- 'frq':frame(['6','','6','6','6','2',''],7),
- 'formula':frame(['6','2','','2','2',''],6),
- 'plot':frame(['2']*4+['','','6','','1,2,3,4,5,6,7','2,4,5,4,7,9,10'],10)
+ 'test':next(p for p in test if 'p > level' in p),
+ 'frq':frame(['s']*5+['']+['s']*16+[''],23),
+ 'formula':frame(['s']*6+['','s','s',''],10),
+ 'plot':frame(['s']*4+['','']+['s']*5+['','1,2,3,4,5,6,7','2,4,5,4,7,9,10'],14)
 }
 out=Path('screens')
 out.mkdir(exist_ok=True)
@@ -25,8 +25,15 @@ with sync_playwright() as p:
  page=b.new_page(viewport={'width':352,'height':260},device_scale_factor=2)
  for name,c in pairs.items():
   print(name,repr(c))
-  assert len(c.splitlines())<=9 and max(map(len,c.splitlines()))<=24
-  page.set_content('<style>body{margin:0;padding:16px 18px;background:#101927;color:#f7fafc}pre{font:21px/25px Consolas,monospace;margin:0}</style><pre>'+html.escape(c)+'</pre>')
+  assert len(c.splitlines())<=7 and max(map(len,c.splitlines()))<=24
+  lines=[]
+  for row in c.splitlines():
+   selected=row.startswith(">") and c.endswith("2nd Help")
+   if selected:row=row[1:].lstrip()
+   elif c.endswith("2nd Help"):row=row.lstrip()
+   lines.append('<div class="'+('selected' if selected else '')+'">'+html.escape(row)+'</div>')
+  page.set_content('<style>body{margin:0;background:white;color:black}div{white-space:pre;height:24px;padding-left:5px;font:600 18px/24px Consolas,monospace}.selected{color:white;background:#0668ee}</style>'+''.join(lines))
   page.screenshot(path=str(out/(name+'.png')))
  b.close()
+
 

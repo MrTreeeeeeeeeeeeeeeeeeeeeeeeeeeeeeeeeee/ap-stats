@@ -3,8 +3,17 @@ try:
 except ImportError:
  wait_key=None
 
-keys=[]
+try:
+ from ti_system import disp_at
+except ImportError:
+ disp_at=None
+
+previous=None
+color=True
+
 def clear():
+ global previous
+ previous=None
  if wait_key:
   try:
    disp_clr()
@@ -12,36 +21,94 @@ def clear():
   except Exception:pass
  print("\n"*3)
 
-def setup():
- if not wait_key:return
- clear()
- print("AP STATS  /  2026-27")
- print("1 Set up arrow keys")
- print("2 Number menus")
- if input("Mode? ")!="1":return
- for s in ["Up","Down","Enter","Left","Help (choose a key)"]:
-  print("Press "+s)
-  try:k=wait_key()
+def screen(rows):
+ global previous,color,disp_at
+ if disp_at:
+  try:
+   if previous is None:
+    disp_clr()
+    previous=[]
+   for j in range(max(len(previous),len(rows))):
+    line=rows[j] if j<len(rows) else ""
+    if j<len(previous) and line==previous[j]:continue
+    # Only menu and entry rows use a selection marker.
+    selected=line.startswith(">") and rows[-1].endswith("2nd Help")
+    if color:
+     try:
+      if selected:
+       label=line[1:].lstrip()
+       disp_at(j+1,label+" "*(31-len(label)),"left",7,4)
+      else:
+       label=line.lstrip() if rows[-1].endswith("2nd Help") else line
+       disp_at(j+1,label or " ","left",0,7)
+      continue
+     except (TypeError,ValueError):
+      color=False
+      previous=None
+      return screen(rows)
+    disp_at(j+1,line or " ","left")
+   previous=rows
+   return
   except Exception:
-   del keys[:]
-   return
-  if k in keys:
-   del keys[:]
-   print("Using number menus")
-   return
-  keys.append(k)
+   disp_at=None
+ clear()
+ for line in rows:print(line)
 
 def key():
- if keys:
+ while wait_key:
+  k=wait_key()
+  if k==25:return "w"
+  if k==34:return "s"
+  if k==24 or k==45:return "a"
+  if k==26 or k==105:return "d"
+  if k==21:return "h"
+ # Desktop terminal only
+ return input("").strip().lower() or "d"
+
+greek=False
+symbols=None
+
+def notation(s):
+ # Expand only whole math tokens, keeping words such as "must" intact.
+ if "mu" not in s and "sigma" not in s and "alpha" not in s and "beta" not in s and "chi^2" not in s:return s
+ if greek:
+  replacements=symbols
+ else:
+  replacements=("mean","SD","level","Type II risk","chi-square")
+ for term,value in zip(("mu","sigma","alpha","beta","chi^2"),replacements):
+  if term not in s:continue
+  start=0
   while True:
-   try:k=wait_key()
-   except Exception:
-    del keys[:]
-    break
-   if k in keys:return "82e04"[keys.index(k)]
- return input("> ").strip() or "e"
+   i=s.find(term,start)
+   if i<0:break
+   end=i+len(term)
+   start=end
+   if i and s[i-1].isalpha():continue
+   if end<len(s) and s[end].isalpha() and s[end]!="D":continue
+   s=s[:i]+value+s[end:]
+   start=i+len(value)
+ return s
+
+def symbol_menu():
+ global greek,symbols,previous
+ greek=False
+ try:
+  symbols=(chr(956),chr(963),chr(945),chr(946),chr(967)+"^2")
+  preview="   ".join(symbols[:4])
+  if disp_at:
+   disp_at(2,preview,"left")
+   previous=None
+ except Exception:
+  previous=None
+  show("Plain text","Greek unavailable. Mean and SD will be used.")
+  return
+ choice=menu("Math notation",["Use words","Use Greek letters"],
+  ["Mean and standard deviation. SD in equations.","Only choose this if all four letters are readable. Applies until exit."],
+  0,[[preview,"See four letters?"],[preview,"See four letters?"]])
+ greek=choice==1
 
 def wrap(s):
+ s=notation(s)
  lines=[]
  for p in s.split("\n"):
   while len(p)>24:
@@ -56,44 +123,80 @@ def show(title,s):
  lines=wrap(s)
  i=0
  while True:
-  clear()
-  print(title[:24])
-  for line in lines[i:i+6]:print(line)
-  last=i+6>=len(lines)
-  if keys:print("Up/Dn  Enter next  <Back" if not last else "Up prev   Enter done")
-  else:print("8 Prev 0 Back ENT Next" if not last else "8 Prev  Enter done")
+  last=i+5>=len(lines)
+  footer="Up prev  < Back  > Done" if last else "Up prev  < Back  > Next"
+  screen([notation(title)[:24]]+lines[i:i+5]+[footer])
   k=key()
-  if k=="0":return
-  if k=="8":i=max(0,i-6)
-  if k in ("2","e"):
-   if last:return
-   i+=6
+  if k=="a" or (k=="d" and last):return
+  if k=="w":i=max(0,i-5)
+  if k in ("s","d") and not last:i+=5
 
-def menu(title,items,helptext=None,i=0):
+def menu(title,items,helptext=None,i=0,notes=None):
+ items=[notation(x) for x in items]
+ if notes:
+  notes=[[notation(line) for line in group] for group in notes]
+ if type(title)==list:title=[notation(t) for t in title]
+ else:title=notation(title)
  while True:
-  clear()
-  print(title[:17]+" "+str(i+1)+"/"+str(len(items)))
+  pos=" "+str(i//5+1)+"/"+str((len(items)+4)//5) if len(items)>5 else ""
+  heading=title[i] if type(title)==list else title
+  rows=[heading[:24-len(pos)]+pos]
+  if notes:rows+=notes[i]
   j=i//5*5
   for t in range(j,min(j+5,len(items))):
-   mark=" "
-   if i==t:mark=">"
-   print(mark+items[t][:23])
-  if keys:print("Up/Dn Enter <Back Help")
-  else:print("8^ 2v 6Pg 4Help 0Back")
+   rows.append((">" if i==t else " ")+items[t][:23])
+  screen(rows+["< Back  > Open  2nd Help"])
   k=key()
-  if k=="0":return -1
-  if k=="e":return i
-  if k=="8":i=(i-1)%len(items)
-  if k=="2":i=(i+1)%len(items)
-  if k=="6":i=(j+5)%len(items) if j+5<len(items) else 0
-  if k=="4":
+  if k=="a":return -1
+  if k=="d":return i
+  if k=="w":i=(i-1)%len(items)
+  if k=="s":i=(i+1)%len(items)
+  if k=="h":
    if helptext:show(items[i],helptext[i])
-   else:show(items[i],"Select "+items[i]+" to use this option. Enter confirms. Back cancels.")
+   else:show(items[i],"Select "+items[i]+" to use this option. Right confirms. Left cancels.")
 
 class Cancel(Exception):
  pass
 
+class Previous(Exception):
+ pass
+
+history=[]
+step=0
+tool=""
+active=""
+
+def solve(fn,code,title):
+ global step,tool,active
+ active=code
+ tool=title
+ try:
+  while True:
+   step=0
+   try:return fn(code)
+   except Previous:
+    if step==0:raise Cancel()
+    del history[step:]
+ finally:
+  del history[:]
+  step=0
+  tool=""
+  active=""
+
+def record(value,raw):
+ global step
+ if tool:
+  history.append((value,raw))
+  step+=1
+ return value
+
 def choose(title,items,h=None):
+ global step
+ if step+1<len(history):
+  step+=1
+  return history[step-1][0]
+ old=history.pop()[0] if step<len(history) else 0
+
  if not h:
   helpmap={
   "Summary n,mean,s":"Enter n, the sample mean and sample standard deviation, in that order.",
@@ -116,45 +219,146 @@ def choose(title,items,h=None):
   "p > null":"Right tail. Detect a larger true proportion.",
   "p != null":"Split alpha equally between the tails."}
   h=[helpmap.get(x,x) for x in items]
- i=menu(title,items,h)
- if i<0:raise Cancel()
- return i
+ notes=None
+ if title=="Convert":
+  title="What to find?"
+  items=["Find z from x","Find x from z"]
+  notes=[[eq,"x = raw score","z = standard score"] for eq in ("z=(x-mu)/sigma","x=mu+z*sigma")]
+ elif title=="Find area":
+  title=["P(X <= x)","P(X >= x)","P(low<X<high)","1-P(low<X<high)","Given P(X <= x)"]
+  items=["Below cutoff","Above cutoff","Between cutoffs","Outside cutoffs","Cutoff from area"]
+  h=["P(X <= x), x = cutoff","P(X >= x), x = cutoff","P(low <= X <= high)","1-P(low <= X <= high)",h[4]]
+ elif title=="Unknown":
+  items=["Find mean","Find standard deviation"]
+  notes=[["mu=x-z*sigma"],["sigma=(x-mu)/z"]]
+ elif title=="Given":
+  title=["P(A and B)","P(A|B)","P(both)=P(A)*P(B)","P(both)=0","P(A or B)"]
+  items=["Both events","A given B","Independent events","Cannot overlap","Either or both"]
+ elif title=="Alternative":
+  title="Claim direction"
+  items=["Lower","Higher","Different"]
+  target={"I1":"p","I3":"p1-p2","I5":"mu","I7":"muD","I9":"mu1-mu2","X3":"p"}.get(active,"value")
+  ref="0" if active in ("I3","I9") else ("p0" if active in ("I1","X3") else "mu0")
+  notes=[["Ha: "+target+op+ref,"Ha = alternative claim"] for op in (" < "," > "," != ")]
+ elif title.startswith("Input"):
+  title="Given data"+title[5:]
+  if len(items)==3:
+   items=["Difference summary","Differences","Paired lists"]
+   notes=[["d=first-second",v] for v in ("n, mean, SD","d = differences","Matched observations")]
+  else:
+   items=["Summary statistics","Raw observations"]
+   notes=[["n = sample size","xbar = sample mean","s = sample SD"],["xbar=sum(x)/n","x = observations"]]
+ elif title=="Chi-square":
+  items=["Independence","Homogeneity"]
+  notes=[["One sample","Two categorical traits"],["Multiple groups","One categorical trait"]]
+ elif title=="Binomial":
+  items=["Single cutoff","Inclusive range"]
+  notes=[["P(X=k), tails","k = success count"],["P(k<=X<=h)","h = upper count"]]
+ elif title=="Results":
+  items=["Mean and SD","Add probability"]
+  notes=[["SD = standard deviation"],["Normal approximation"]]
+ i=menu(title,items,h,old,notes)
+ if i<0:raise Previous()
+ return record(i,None)
+
+def parse(s,kind):
+ if not s:raise ValueError("Enter a value")
+ if kind=="v" and s.upper() in ("L1","L2","L3","L4","L5","L6"):
+  try:
+   from ti_system import recall_list
+   values=list(recall_list(int(s[1])))
+  except Exception:raise ValueError("List unavailable")
+ else:
+  if any([not x.strip() for x in s.split(",")]):raise ValueError("Missing list value")
+  try:values=[float(t) for t in s.replace(","," ").split()]
+  except (ValueError,OverflowError):raise ValueError("Check number format")
+ if not values:raise ValueError("Empty list")
+ for x in values:
+  if abs(x)>=1e30 or x!=x:raise ValueError("Number out of range")
+ if kind=="v":return values
+ if len(values)!=1:raise ValueError("Use one number")
+ x=values[0]
+ if kind in ("n","c"):
+  if int(x)!=x:raise ValueError("Whole numbers only")
+  if x<0 or (kind=="n" and x==0):raise ValueError("Min 1" if kind=="n" else "Min 0")
+  return int(x)
+ if kind=="p" and not 0<=x<=1:raise ValueError("Use 0 to 1")
+ if kind=="a" and not 0<x<1:raise ValueError("Use 0 < value < 1")
+ if kind=="s" and x<=0:raise ValueError("Must be above 0")
+ return x
 
 def ask(label,kind="",hint=""):
- tips={"n":"Positive whole number","c":"Count, 0 or more","p":"Probability, 0 to 1","a":"Decimal between 0 and 1","s":"Must be positive","v":"Numbers with commas","":"Enter a number"}
+ global step
+ if step+1<len(history):
+  step+=1
+  return history[step-1][0]
+ s=history.pop()[1] if step<len(history) else ""
+ tips={"n":"Whole number, 1 or more","c":"Whole number, 0 or more","p":"0 to 1, e.g. 25% = .25","a":"0 < decimal < 1","s":"Positive number","v":"1,2,3 or Down for list","":"Number, e.g. -2.5"}
+ from APRUN import field
+ name,eq=field(active,label,history)
+ eq=notation(eq)
+ if not greek:
+  plain={"Mean":"Mean","SD":"Standard deviation","Known mean":"Known mean","Known SD":"Known standard deviation","Planning SD":"Estimated SD","Population SD":"Population SD","Population mean":"Population mean","Alpha":"Significance level","Alpha e.g. .05":"Significance level"}
+  if name.startswith("mu0 ="):name="Claimed mean"
+  elif name.startswith("mu1 =") or name.startswith("mu2 ="):name="Population mean "+name[2]
+  elif name.startswith("sigma1 =") or name.startswith("sigma2 ="):name="Population SD "+name[5]
+  else:name=plain.get(label,name)
+ name=notation(name)
+ tip=tips[kind]
+ if label.startswith("Confidence"):tip="95% confidence = .95"
+ if label.startswith("Alpha"):tip="5% significance = .05"
+ if label.startswith("Sample size"):tip="Total observations"
+ if label.startswith("Successes"):tip="Count meeting the rule"
+ if label=="Null value":tip="Claim under H0"
+ if active=="P10":
+  tip={"Mean":"Population average","SD":"Use population SD","x":"Original measurement","z":"SDs from mean"}.get(label,tip)
+ if label=="Prior p or .5":tip="Unknown? Use .5"
+ title=(str(step+1)+". "+notation(tool))[:24]
+ error=""
+ digits={102:"0",92:"1",93:"2",94:"3",82:"4",83:"5",84:"6",72:"7",73:"8",74:"9",103:".",104:"-",95:"-",62:","}
  while True:
-  clear()
-  print(label)
-  print(tips[kind])
-  print("Blank back, ? help")
-  if hint:
-   for line in wrap(hint)[:3]:print(line)
-  s=input("> ").strip()
-  if not s:raise Cancel()
-  if s=="?":
-   show(label,hint or tips[kind]+". "+label)
-   continue
-  try:
-   if kind=="v" and s.upper() in ("L1","L2","L3","L4","L5","L6"):
-    try:
-     from ti_system import recall_list
-     values=list(recall_list(int(s[1])))
-    except Exception:
-     show("List unavailable","Type the values separated by commas.")
-     continue
-   else:values=[float(t) for t in s.replace(","," ").split()]
-   if not values or max([abs(t) for t in values])>=1e30 or any([t!=t for t in values]):continue
-   if kind=="v":return values
-   if len(values)!=1:continue
-   x=values[0]
-   if kind in ("n","c"):
-    if int(x)!=x or x<0 or (kind=="n" and x==0):continue
-    return int(x)
-   if kind=="p" and not 0<=x<=1:continue
-   if kind=="a" and not 0<x<1:continue
-   if kind=="s" and x<=0:continue
-   return x
-  except (ValueError,OverflowError):pass
+  if wait_key:
+   visible=s if len(s)<=20 else "..."+s[-17:]
+   screen([title,eq or tip,name,"> "+visible+"_",error or tip,"DEL Erase CLR Reset","< Back  > OK  2nd Help"])
+   k=wait_key()
+   error=""
+   if k==24:raise Previous()
+   if k==45:s=""
+   elif k==23:s=s[:-1] if not s.startswith("L") else ""
+   elif k==21:
+    show(name,eq+"\n"+(hint or tip)+"\n"+tips[kind]+"\nUse (-) for negatives. DEL erases one digit. CLEAR empties the field. Left edits the previous answer. ENTER accepts.")
+   elif k==34 and kind=="v":
+    i=menu("Read list",["L1","L2","L3","L4","L5","L6"])
+    if i>=0:s="L"+str(i+1)
+   elif k in digits:
+    if s.startswith("L"):s=""
+    c=digits[k]
+    part=s.split(",")[-1]
+    if c=="," and (kind!="v" or part in ("","-",".")):error="Check comma"
+    elif c=="-" and part:error="Sign goes first"
+    elif c=="." and "." in part:error="One decimal per value"
+    else:s+=c
+   elif k in (26,105):
+    try:return record(parse(s,kind),s)
+    except ValueError as e:error=str(e)[:24]
+   else:error="2nd for input help"
+  else:
+   clear()
+   print(title)
+   print(eq)
+   print(name)
+   print(tip)
+   if error:print(error)
+   print("Blank back, ? help")
+   s=input("> ").strip()
+   if not s:raise Previous()
+   if s=="?":
+    show(name,hint or tip)
+    continue
+   try:return record(parse(s,kind),s)
+   except ValueError as e:
+    error=str(e)
+    if error=="List unavailable":show(error,"Enter numbers with commas.")
 
 def vec(name):
  return ask(name,"v","Commas or L1 to L6 on TI. Keep pairs aligned.")

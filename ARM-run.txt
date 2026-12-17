@@ -3,119 +3,124 @@
 
 
 
-AP STATS 26-27 1/10
->1 Data & study design
- 2 Probability & RVs
- 3 Proportions & chi^2
- 4 Means & paired data
- 5 Regression
-8^ 2v 6Pg 4Help 0Back
+AP STATS 26-27 1/2
+>Data & study design
+ Probability & RVs
+ Proportions & chi-squar
+ Means & paired data
+ Regression
+< Back  > Open  2nd Help
 
 
 
 
-AP STATS 26-27 2/10
- 1 Data & study design
->2 Probability & RVs
- 3 Proportions & chi^2
- 4 Means & paired data
- 5 Regression
-8^ 2v 6Pg 4Help 0Back
+AP STATS 26-27 1/2
+ Data & study design
+>Probability & RVs
+ Proportions & chi-squar
+ Means & paired data
+ Regression
+< Back  > Open  2nd Help
 
 
 
 
-AP STATS 26-27 3/10
- 1 Data & study design
- 2 Probability & RVs
->3 Proportions & chi^2
- 4 Means & paired data
- 5 Regression
-8^ 2v 6Pg 4Help 0Back
+AP STATS 26-27 1/2
+ Data & study design
+ Probability & RVs
+>Proportions & chi-squar
+ Means & paired data
+ Regression
+< Back  > Open  2nd Help
 
 
 
 
-3 Proportions & c 1/3
+Proportions & chi-square
 >Solve / show work
  Concepts & conditions
  By course topic
-8^ 2v 6Pg 4Help 0Back
+< Back  > Open  2nd Help
 
 
 
 
-U3 / Solve 1/13
+U3 / Solve 1/3
 >1 prop z interval
  1 prop z test
  2 prop z interval
  2 prop z test
  Chi-square table
-8^ 2v 6Pg 4Help 0Back
+< Back  > Open  2nd Help
 
 
 
 
-U3 / Solve 2/13
+U3 / Solve 1/3
  1 prop z interval
 >1 prop z test
  2 prop z interval
  2 prop z test
  Chi-square table
-8^ 2v 6Pg 4Help 0Back
+< Back  > Open  2nd Help
 
 
 
 
-Sample size n
-Positive whole number
-Blank back, ? help
-Number of cases in this
-group.
-
-
-
-
-Successes x
-Count, 0 or more
-Blank back, ? help
-How many cases have the
-trait?
-
-
-
-
-Null value
-Decimal between 0 and 1
+1. 1 prop z test
+phat=x/n
+n = sample size
+Total observations
 Blank back, ? help
 
 
 
 
-Alternative 1/3
->Less than
- Greater than
+2. 1 prop z test
+phat=x/n
+x = success count
+Count meeting the rule
+Blank back, ? help
+
+
+
+
+3. 1 prop z test
+z=(phat-p0)/SE
+p0 = claimed rate
+Claim under H0
+Blank back, ? help
+
+
+
+
+Claim direction
+Ha: p < p0
+Ha = alternative claim
+>Lower
+ Higher
  Different
-8^ 2v 6Pg 4Help 0Back
+< Back  > Open  2nd Help
 
 
 
 
-Alternative 2/3
- Less than
->Greater than
+Claim direction
+Ha: p > p0
+Ha = alternative claim
+ Lower
+>Higher
  Different
-8^ 2v 6Pg 4Help 0Back
+< Back  > Open  2nd Help
 
 
 
 
-Alpha e.g. .05
-Decimal between 0 and 1
+5. 1 prop z test
+z=(phat-p0)/SE
+Significance level
+5% significance = .05
 Blank back, ? help
-Chance of rejecting a
-true null, set before
-the test.
 
 
 
@@ -126,76 +131,304 @@ Define p for the
 population in context.
 Check random sampling or
 assignment. For sampling
-without replacement
-8 Prev 0 Back ENT Next
+Up prev  < Back  > Next
 
 
 
 
 1 prop z test
+without replacement
 check N>=10n per group.
 pHat=55/100 = 0.55
 H0 p = 0.5
 Ha p > 0.5
-Expected 50, 50
-All counts >=10.
-8 Prev 0 Back ENT Next
+Up prev  < Back  > Next
 
 
 
 
 1 prop z test
+Expected 50, 50
+All counts >=10.
 SE=sqrt(p(1-p)/n)
 Variance used = 0.0025
 estimate = 0.55
-SE = 0.05
-z=(0.55-0.5)/0.05
-z = 1
-8 Prev 0 Back ENT Next
+Up prev  < Back  > Next
 
 
 
 
 1 prop z test
+SE = 0.05
+z=(0.55-0.5)/0.05
+z = 1
 Right tail
 p-value = 0.1586553
-alpha = 0.05
-p > alpha. Fail to
+Up prev  < Back  > Next
+
+
+
+
+1 prop z test
+level = 0.05
+p > level. Fail to
 reject H0. Insufficient
 evidence for p > 0.5.
-8 Prev 0 Back ENT Next
+If H0 holds, the chance
+Up prev  < Back  > Next
 
 
 
 
-U3 / Solve 2/13
+U3 / Solve 1/3
  1 prop z interval
 >1 prop z test
  2 prop z interval
  2 prop z test
  Chi-square table
-8^ 2v 6Pg 4Help 0Back
+< Back  > Open  2nd Help
 
 
 
 
-3 Proportions & c 1/3
+Proportions & chi-square
 >Solve / show work
  Concepts & conditions
  By course topic
-8^ 2v 6Pg 4Help 0Back
+< Back  > Open  2nd Help
 
 
 
 
-AP STATS 26-27 3/10
- 1 Data & study design
- 2 Probability & RVs
->3 Proportions & chi^2
- 4 Means & paired data
- 5 Regression
-8^ 2v 6Pg 4Help 0Back
+AP STATS 26-27 1/2
+ Data & study design
+ Probability & RVs
+>Proportions & chi-squar
+ Means & paired data
+ Regression
+< Back  > Open  2nd Help
 PASS: modules, content, math and random.
-Key API: number mode
+Key API: desktop
 Use comma lists.
-ARM PASS 291 43568
+
+
+
+
+1. 1 prop z test
+phat=x/n
+n = sample size
+> _
+Total observations
+DEL Erase CLR Reset
+< Back  > OK  2nd Help
+
+
+
+
+1. 1 prop z test
+phat=x/n
+n = sample size
+> 1_
+Total observations
+DEL Erase CLR Reset
+< Back  > OK  2nd Help
+
+
+
+
+1. 1 prop z test
+phat=x/n
+n = sample size
+> 10_
+Total observations
+DEL Erase CLR Reset
+< Back  > OK  2nd Help
+
+
+
+
+1. 1 prop z test
+phat=x/n
+n = sample size
+> 101_
+Total observations
+DEL Erase CLR Reset
+< Back  > OK  2nd Help
+
+
+
+
+2. 1 prop z test
+phat=x/n
+x = success count
+> _
+Count meeting the rule
+DEL Erase CLR Reset
+< Back  > OK  2nd Help
+
+
+
+
+1. 1 prop z test
+phat=x/n
+n = sample size
+> 101_
+Total observations
+DEL Erase CLR Reset
+< Back  > OK  2nd Help
+
+
+
+
+1. 1 prop z test
+phat=x/n
+n = sample size
+> 10_
+Total observations
+DEL Erase CLR Reset
+< Back  > OK  2nd Help
+
+
+
+
+1. 1 prop z test
+phat=x/n
+n = sample size
+> 100_
+Total observations
+DEL Erase CLR Reset
+< Back  > OK  2nd Help
+
+
+
+
+2. 1 prop z test
+phat=x/n
+x = success count
+> _
+Count meeting the rule
+DEL Erase CLR Reset
+< Back  > OK  2nd Help
+
+
+
+
+2. 1 prop z test
+phat=x/n
+x = success count
+> 5_
+Count meeting the rule
+DEL Erase CLR Reset
+< Back  > OK  2nd Help
+
+
+
+
+2. 1 prop z test
+phat=x/n
+x = success count
+> 55_
+Count meeting the rule
+DEL Erase CLR Reset
+< Back  > OK  2nd Help
+
+
+
+
+3. 1 prop z test
+z=(phat-p0)/SE
+p0 = claimed rate
+> _
+Claim under H0
+DEL Erase CLR Reset
+< Back  > OK  2nd Help
+
+
+
+
+3. 1 prop z test
+z=(phat-p0)/SE
+p0 = claimed rate
+> ._
+Claim under H0
+DEL Erase CLR Reset
+< Back  > OK  2nd Help
+
+
+
+
+3. 1 prop z test
+z=(phat-p0)/SE
+p0 = claimed rate
+> .5_
+Claim under H0
+DEL Erase CLR Reset
+< Back  > OK  2nd Help
+
+
+
+
+Claim direction
+Ha: p < p0
+Ha = alternative claim
+>Lower
+ Higher
+ Different
+< Back  > Open  2nd Help
+
+
+
+
+Claim direction
+Ha: p > p0
+Ha = alternative claim
+ Lower
+>Higher
+ Different
+< Back  > Open  2nd Help
+
+
+
+
+5. 1 prop z test
+z=(phat-p0)/SE
+Significance level
+> _
+5% significance = .05
+DEL Erase CLR Reset
+< Back  > OK  2nd Help
+
+
+
+
+5. 1 prop z test
+z=(phat-p0)/SE
+Significance level
+> ._
+5% significance = .05
+DEL Erase CLR Reset
+< Back  > OK  2nd Help
+
+
+
+
+5. 1 prop z test
+z=(phat-p0)/SE
+Significance level
+> .0_
+5% significance = .05
+DEL Erase CLR Reset
+< Back  > OK  2nd Help
+
+
+
+
+5. 1 prop z test
+z=(phat-p0)/SE
+Significance level
+> .05_
+5% significance = .05
+DEL Erase CLR Reset
+< Back  > OK  2nd Help
+ARM keypad replay passed
+ARM PASS 291 45280

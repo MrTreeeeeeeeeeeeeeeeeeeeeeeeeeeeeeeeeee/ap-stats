@@ -29,13 +29,13 @@ assert codes==set(cases),codes.symmetric_difference(cases)
 def menu(keys):
  with patch('builtins.input',side_effect=keys),redirect_stdout(io.StringIO()) as buf:APRUN.start()
  return buf.getvalue()
-assert 'sample s' in menu(['','','','1,2,3','0','0','0','0'])
-assert 'One-variable' in menu(['4','0','0'])
-assert 'Invalid' not in menu(['','0','0'])
+assert 'sample s' in menu(['','','','1,2,3','a','a','a','a'])
+assert 'One-variable' in menu(['h','a','a'])
+assert 'Invalid' not in menu(['','a','a'])
 with patch('builtins.input',side_effect=['abc','-1','1.1','.25']),redirect_stdout(io.StringIO()):assert APUI.ask('p','p')==.25
-with patch.object(APUI,'wait_key',side_effect=[1,2,3,4,5,2,5,4,4]),patch.object(APUI,'disp_clr',create=True),patch('builtins.input',return_value='1'),redirect_stdout(io.StringIO()) as buf:APRUN.start()
+with patch.object(APUI,'wait_key',side_effect=[34,21,24,24]),patch.object(APUI,'disp_clr',create=True),patch('builtins.input',return_value='1'),redirect_stdout(io.StringIO()) as buf:APRUN.start()
 assert 'random variables' in ' '.join(buf.getvalue().split())
-APUI.keys.clear()
+
 out={c:execute(c,v) for c,v in cases.items()}
 def val(c,label):
  return float((chr(10)+out[c]).split(chr(10)+label+' = ')[1].splitlines()[0])
@@ -58,13 +58,77 @@ from types import SimpleNamespace
 import builtins
 def unavailable(*args):
  raise RuntimeError('API unavailable')
-with patch.object(APUI,'wait_key',side_effect=unavailable),patch.object(APUI,'disp_clr',side_effect=unavailable,create=True),patch('builtins.input',side_effect=['1','0']),redirect_stdout(io.StringIO()):
- APUI.setup()
- assert not APUI.keys
- APUI.keys.extend([1,2,3,4,5])
- assert APUI.key()=='0' and not APUI.keys
+with patch.object(APUI,'wait_key',side_effect=[25,34,24,26,105,21]):
+ assert [APUI.key() for i in range(6)]==list('wsaddh')
+frames=[]
+with patch.object(APUI,'screen',side_effect=frames.append),patch.object(APUI,'wait_key',side_effect=[34,21,24,26,24,24]):
+ APRUN.start()
+assert all(len(f)<=7 and all(len(row)<=24 for row in f) for f in frames)
+assert frames[1][2].startswith('>Prob') and frames[2][0].startswith('Prob')
 for recall,values in [(lambda i:[i,i+1],['L1']),(unavailable,['L1','','1,2'])]:
  with patch.dict(sys.modules,{'ti_system':SimpleNamespace(recall_list=recall)}),patch('builtins.input',side_effect=values),redirect_stdout(io.StringIO()):
   assert APUI.vec('Test')==[1,2]
 assert APRUN.diagnostic().startswith('PASS')
-print('TI key failure recovery, list access and fallback, self-check passed')
+print('TI key mapping, list access and fallback, self-check passed')
+from unittest.mock import Mock
+native=Mock()
+with patch.object(APUI,'disp_at',native),patch.object(APUI,'disp_clr',create=True) as clear:
+ APUI.previous=None
+ APUI.screen(frames[0])
+ assert native.call_count==7 and clear.call_count==1
+ assert native.call_args_list[1].args==(2,'Data & study design'.ljust(31),'left',7,4)
+ native.reset_mock()
+ APUI.screen(frames[1])
+ assert [c.args[0] for c in native.call_args_list]==[2,3]
+ assert native.call_args_list[1].args[-2:]==(7,4)
+ native.reset_mock()
+ APUI.screen(frames[1])
+ assert not native.called
+ APUI.screen(['Short','Page'])
+ assert all(c.args[1].strip()=='' for c in native.call_args_list if c.args[0]>2)
+ assert clear.call_count==1
+ APUI.previous=None
+print('Native menu: 2 updated rows per move, 0 for repeat, stale rows erased')
+def enter(seq,fn):
+ frames=[]
+ with patch.object(APUI,'screen',side_effect=frames.append),patch.object(APUI,'wait_key',side_effect=seq):
+  value=fn()
+ assert all(len(f)<=7 and all(len(t)<=24 for t in f) for f in frames)
+ return value,frames
+value,f=enter([104,93,103,83,23,82,105],lambda:APUI.ask("Mean"))
+assert value==-2.4
+value,f=enter([73,62,92,103,83,105],lambda:APUI.vec("Data"))
+assert value==[8,1.5]
+value,f=enter([74,83,105,45,103,74,83,26],lambda:APUI.ask("Confidence","a"))
+assert value==.95 and any('Use 0 < value < 1' in row for row in f)
+value,f=enter([92,102,92,105,24,23,102,105,83,83,105,103,83,105,34,105,103,102,83,105],lambda:APUI.solve(APRUN.run,'I1','1 prop z test'))
+assert '0.1586553' in value and f[5][3]=='> 101_'
+value,f=enter([21,24,92,105],lambda:APUI.ask("n","n"))
+assert value==1
+with patch.dict(sys.modules,{'ti_system':SimpleNamespace(recall_list=lambda i:[i,7])}):
+ value,f=enter([34,34,105,105],lambda:APUI.vec('Data'))
+ assert value==[2,7]
+print('Numeric entry, list picker, validation, help and backtracking passed')
+for direction,keys,expected in [(0,[92,94,102],'z (standard score) = 2'),(1,[93],'x (raw score) = 130')]:
+ value,frames=enter([92,102,102,105,92,83,105]+[34]*direction+[105]+keys+[105],lambda:APUI.solve(APRUN.run,'P10','Z-score'))
+ assert expected in value
+ assert 'x = raw score' in frames[7] and 'z = standard score' in frames[7]
+assert set(APRUN.equations)==set(cases)
+assert max(map(len,APRUN.equations.values()))<=24
+native=Mock()
+with patch.object(APUI,'disp_at',native),patch.object(APUI,'disp_clr',create=True) as clear,patch.object(APUI,'wait_key',side_effect=[92,93,105]):
+ assert APUI.ask('Mean')==12
+ assert [c.args[0] for c in native.call_args_list]==[1,2,3,4,5,6,7,4,4]
+ assert clear.call_count==1
+print('Native input: 1 updated row per digit')
+assert APUI.notation('must multiply mu1-mu2 by sigma')=='must multiply mean1-mean2 by SD'
+assert APUI.notation('z=(x-mu)/sigma')=='z=(x-mean)/SD'
+for greek,seq in [(True,[34,105]),(False,[105])]:
+ _,frames=enter(seq,APUI.symbol_menu)
+ assert APUI.greek==greek
+ assert frames[0][1]=='   '.join(map(chr,[956,963,945,946]))
+ value,frames=enter([92,102,102,105,92,83,105,105,92,94,102,105],lambda:APUI.solve(APRUN.run,'P10','Z-score'))
+ assert frames[0][1]==('z=(x-\u03bc)/\u03c3' if greek else 'z=(x-mean)/SD')
+ if not greek:assert frames[0][2]=='Mean' and frames[4][2]=='Standard deviation'
+assert not APUI.greek
+print('Plain and Greek notation passed')
